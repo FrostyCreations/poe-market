@@ -3,19 +3,19 @@
     "slug": "poe1-covens",
     "game": "poe1",
     "league": "Covens",
-    "start": "2026-11-13",
+    "start": "2026-11-14",
     "days": 23,
-    "items": 340,
-    "generated": "2026-12-05T15:41:51.868Z"
+    "items": 342,
+    "generated": "2026-12-06T15:44:48.859Z"
   },
   {
     "slug": "poe2-forbiddenrites",
     "game": "poe2",
     "league": "Forbidden Rites",
-    "start": "2026-09-04",
+    "start": "2026-09-05",
     "days": 93,
-    "items": 224,
-    "generated": "2026-12-05T15:50:25.932Z"
+    "items": 227,
+    "generated": "2026-12-06T15:53:17.586Z"
   },
   {
     "slug": "poe1-allflame",
