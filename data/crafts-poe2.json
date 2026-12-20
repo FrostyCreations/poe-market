@@ -1,0 +1,1471 @@
+{
+ "title": "Profit crafting (PoE 2)",
+ "subtitle": "1.0 crafts for every bankroll, with live costs",
+ "updated": "2026-12-20",
+ "guideUrl": "https://conquestcapped.com/guides/path-of-exile-2/crafting/",
+ "summary": "Set your bankroll and the crafts you can afford light up. Material costs are live from poe.ninja. Sale prices change fast, so price check the finished item on trade before every batch.",
+ "changesTitle": "What 1.0 changes for crafters",
+ "changes": [
+  {
+   "tone": "good",
+   "title": "Reforging (league mechanic)",
+   "body": "Mark the mods you don't want with Forgemark materials, then reforge at Varric's bench. Each mark becomes a random fractured mod. You pick what goes, not what comes back, and each item can be reforged once."
+  },
+  {
+   "tone": "neutral",
+   "title": "Bloodvials",
+   "body": "Drop from endgame Sanguar bosses. They mark one suffix and reforge it into a fractured build-specific effect."
+  },
+  {
+   "tone": "bad",
+   "title": "Recombinator is gone",
+   "body": "ConquestCapped says the Recombinator is no longer in the game. Three same-base items can still go into the Forgemaster's Bench for one new item."
+  },
+  {
+   "tone": "bad",
+   "title": "Breach quality trick is dead",
+   "body": "Essence of the Breach's +20% maximum quality is now a fractured mod that can't be removed, so stacking to 40% quality no longer works."
+  },
+  {
+   "tone": "bad",
+   "title": "Spell levels moved to prefixes",
+   "body": "On staves, wands and foci, gem level mods were cut and moved to prefixes (staves +4 all spells, wands +3, foci +1). Spell-side sanctify gambles are weaker."
+  },
+  {
+   "tone": "neutral",
+   "title": "Fracturing rules",
+   "body": "Needs a rare with 4 fracturable mods. Desecrated mods can't be fractured. With exactly 4 mods, the odds on the one you want are 1 in 4."
+  }
+ ],
+ "tiers": [
+  {
+   "n": 1,
+   "name": "Starter",
+   "bankroll": "Under 1 div",
+   "when": "Any time",
+   "blurb": "Cheap, repeatable crafts and free money from the league mechanic."
+  },
+  {
+   "n": 2,
+   "name": "Budget",
+   "bankroll": "1 to 15 div",
+   "when": "Your bankroll today",
+   "blurb": "Crafts that fit about 15 div. Do one at a time and sell before starting the next."
+  },
+  {
+   "n": 3,
+   "name": "Mid",
+   "bankroll": "15 to 100 div",
+   "when": "Once you have grown the bankroll",
+   "blurb": "Fracture-led crafts on proper endgame bases."
+  },
+  {
+   "n": 4,
+   "name": "High-end",
+   "bankroll": "100+ div",
+   "when": "Later",
+   "blurb": "Lottery-style crafts with huge top ends and slow sales."
+  }
+ ],
+ "crafts": [
+  {
+   "id": "ms-boots-budget",
+   "tier": 1,
+   "phase": "Any time",
+   "name": "Movement speed boots (budget)",
+   "pick": true,
+   "base": "White item level 65+ boots, e.g. Cinched Boots",
+   "targets": "30% movement speed, life, two or three resistances",
+   "buyers": "Almost every build. Movement speed boots are the most universal seller",
+   "cost": "Under 1 div",
+   "sale": "Price check: 30% MS + life + 2 res boots",
+   "risk": "Low",
+   "route": "Essence of the Body",
+   "steps": [
+    "Orb of Transmutation on white boots. Keep going only if it rolls 30% movement speed, or a suffix (the next step can still add movement speed)",
+    "Orb of Augmentation. If there is still no movement speed, stop and start a new pair",
+    "Essence of the Body makes them Rare with +80 to 99 life",
+    "Up to 2 Exalted Orbs for resistances, then an Artificer's Orb and Armourer's Scraps"
+   ],
+   "note": "Item level 65 boots roll movement speed up to 30%. Item level 82 is needed for 35%.",
+   "materials": [
+    [
+     "Currency",
+     "transmute"
+    ],
+    [
+     "Currency",
+     "aug"
+    ],
+    [
+     "Essences",
+     "essence-of-the-body"
+    ],
+    [
+     "Currency",
+     "exalted"
+    ],
+    [
+     "Currency",
+     "artificers"
+    ]
+   ],
+   "estimate": {
+    "per": "per finished pair (about 3 tries)",
+    "qty": {
+     "transmute": 3,
+     "aug": 3,
+     "Essences|essence-of-the-body": 1,
+     "exalted": 2,
+     "artificers": 1,
+     "scrap": 4
+    }
+   },
+   "by": [
+    {
+     "name": "RankedBoost boots guide (1.0)",
+     "url": "https://rankedboost.com/path-of-exile-2/crafting/how-to-craft-boots/"
+    },
+    {
+     "name": "ConquestCapped crafting guide",
+     "url": "https://conquestcapped.com/guides/path-of-exile-2/crafting/"
+    }
+   ],
+   "alts": [
+    {
+     "name": "Greater Essence of a missing res",
+     "why": "ConquestCapped's version: start from Magic boots that already have movement speed, put the missing resistance on with a Greater Essence, then aim a prefix with Sinistral Exaltation.",
+     "steps": [
+      "Buy or roll Magic boots with movement speed",
+      "Greater Essence of Grounding, Insulation or Thawing for the resistance you need",
+      "Omen of Sinistral Exaltation plus an Exalted Orb for a prefix (life)",
+      "Two more Exalted Orbs, then an Artificer's Orb and Armourer's Scrap"
+     ],
+     "note": "ConquestCapped put the whole craft at about 15 to 35 Exalted Orbs early in the league.",
+     "estimate": {
+      "per": "per pair, boots not included",
+      "qty": {
+       "Essences|greater-essence-of-grounding": 1,
+       "Ritual|omen-of-sinistral-exaltation": 1,
+       "exalted": 3,
+       "artificers": 1,
+       "scrap": 2
+      }
+     },
+     "materials": [
+      [
+       "Essences",
+       "greater-essence-of-grounding"
+      ],
+      [
+       "Ritual",
+       "omen-of-sinistral-exaltation"
+      ],
+      [
+       "Currency",
+       "exalted"
+      ]
+     ]
+    }
+   ],
+   "minBankroll": 0.1
+  },
+  {
+   "id": "ring-batch",
+   "tier": 1,
+   "phase": "Any time",
+   "name": "Batch rings: Transmute to Regal",
+   "pick": false,
+   "base": "10 to 20 high item level ring bases",
+   "targets": "Two good mods before the Regal (life, resistances, attack or cast speed, rarity)",
+   "buyers": "Players gearing new characters",
+   "cost": "About 0.05 div per batch, bases extra",
+   "sale": "Sell the hits, vendor the rest",
+   "risk": "Low",
+   "route": "Batch and sort",
+   "steps": [
+    "Transmute and Augment the whole batch",
+    "Keep about a third: the ones with two mods worth keeping. Vendor or recycle the rest",
+    "Regal Orb on the keepers, then Exalted Orbs on the promising ones",
+    "List the hits just under the cheapest comparable rings"
+   ],
+   "note": "Volume smooths out bad luck. Three failed rings of the same base can go into the Forgemaster's Bench for a new roll.",
+   "materials": [
+    [
+     "Currency",
+     "transmute"
+    ],
+    [
+     "Currency",
+     "aug"
+    ],
+    [
+     "Currency",
+     "regal"
+    ],
+    [
+     "Currency",
+     "exalted"
+    ]
+   ],
+   "estimate": {
+    "per": "per batch of 15 rings, bases not included",
+    "qty": {
+     "transmute": 15,
+     "aug": 15,
+     "regal": 5,
+     "exalted": 4
+    }
+   },
+   "by": [
+    {
+     "name": "Timesaver crafting methods",
+     "url": "https://timesaver.gg/tools/poe-2/crafting"
+    },
+    {
+     "name": "Maxroll: Reforging Bench",
+     "url": "https://maxroll.gg/poe2/resources/reforging-bench-guide"
+    }
+   ],
+   "minBankroll": 0.1
+  },
+  {
+   "id": "ms-boots-82",
+   "tier": 2,
+   "phase": "Any time",
+   "name": "35% movement speed boots (item level 82)",
+   "pick": true,
+   "base": "White item level 82 boots, e.g. Drakeskin Boots",
+   "targets": "35% movement speed plus life and resistances, all six slots filled",
+   "buyers": "Endgame mappers",
+   "cost": "About 1.5 div per try",
+   "sale": "Price check: 35% MS + life + 2 or 3 res boots",
+   "risk": "Medium",
+   "route": "Perfect orbs",
+   "steps": [
+    "Perfect Orb of Transmutation. Aim for 35% movement speed",
+    "Perfect Orb of Augmentation. No movement speed: keep the rest of the currency for the next pair",
+    "Perfect Regal Orb. Continue only if movement speed is there",
+    "Perfect Exalted Orb",
+    "Omen of Greater Exaltation plus a Perfect Exalted Orb fills two slots. A bad suffix can go with Omen of Dextral Erasure plus a Perfect Chaos Orb",
+    "Divine Orb if the numbers are low"
+   ],
+   "note": "The last Perfect Exalted step with the omen is the most expensive part.",
+   "materials": [
+    [
+     "Currency",
+     "perfect-orb-of-transmutation"
+    ],
+    [
+     "Currency",
+     "perfect-orb-of-augmentation"
+    ],
+    [
+     "Currency",
+     "perfect-regal-orb"
+    ],
+    [
+     "Currency",
+     "perfect-exalted-orb"
+    ],
+    [
+     "Ritual",
+     "omen-of-greater-exaltation"
+    ]
+   ],
+   "estimate": {
+    "per": "per try that reaches the end",
+    "qty": {
+     "perfect-orb-of-transmutation": 1,
+     "perfect-orb-of-augmentation": 1,
+     "perfect-regal-orb": 1,
+     "perfect-exalted-orb": 2,
+     "Ritual|omen-of-greater-exaltation": 1
+    }
+   },
+   "by": [
+    {
+     "name": "RankedBoost boots guide (1.0)",
+     "url": "https://rankedboost.com/path-of-exile-2/crafting/how-to-craft-boots/"
+    }
+   ],
+   "minBankroll": 2
+  },
+  {
+   "id": "essence-desecrate",
+   "tier": 2,
+   "phase": "Any time",
+   "name": "Snipe a base, add an essence and a desecration",
+   "pick": true,
+   "base": "A cheap rare with good top-tier mods and an open or junk slot: minion helmets, boots, body armour",
+   "targets": "Fill the last slots with a guaranteed essence mod and a desecrated mod",
+   "buyers": "Players upgrading a slot",
+   "cost": "About 4 to 5 div",
+   "sale": "About 20 div or more when the tiers line up (bugfree.gg)",
+   "risk": "Medium",
+   "route": "Essence then bone",
+   "steps": [
+    "Snipe a rare that already has the hard top-tier mods (for example +2 to all Minion Skills on a helmet)",
+    "Perfect Essence with Omen of Sinistral or Dextral Crystallisation, so the essence removes a mod from the side you choose",
+    "Preserved Rib (armour) or Collarbone (jewellery) at the Well of Souls for a desecrated mod",
+    "Pick the best of the three offered mods. Omen of Abyssal Echoes rerolls the three options once"
+   ],
+   "note": "An item can hold one desecrated mod. Abyssal Echoes is pricey now, so only use it on items worth well over its price.",
+   "materials": [
+    [
+     "Ritual",
+     "omen-of-sinistral-crystallisation"
+    ],
+    [
+     "Ritual",
+     "omen-of-dextral-crystallisation"
+    ],
+    [
+     "Abyss",
+     "preserved-rib"
+    ],
+    [
+     "Abyss",
+     "preserved-collarbone"
+    ],
+    [
+     "Ritual",
+     "omen-of-abyssal-echoes"
+    ]
+   ],
+   "estimate": {
+    "per": "per item, base and essence not included",
+    "qty": {
+     "Ritual|omen-of-dextral-crystallisation": 1,
+     "Abyss|preserved-rib": 1
+    }
+   },
+   "by": [
+    {
+     "name": "bugfree.gg: 1.0 crafting tricks",
+     "url": "https://bugfree.gg/guides/poe2-crafting-tricks-1-0"
+    },
+    {
+     "name": "Mobalytics: SSF crafting",
+     "url": "https://mobalytics.gg/poe-2/guides/ssf-crafting"
+    }
+   ],
+   "minBankroll": 5
+  },
+  {
+   "id": "fracture-snipe",
+   "tier": 2,
+   "phase": "Any time",
+   "name": "Fracture sniping",
+   "pick": false,
+   "base": "A rare with exactly four fracturable mods, one of them a wanted top tier (+3 projectile or minion levels, 35% movement speed, top physical)",
+   "targets": "Lock the top-tier mod, then sell the fractured base to crafters or keep crafting",
+   "buyers": "Crafters who want a locked start",
+   "cost": "About 1.7 div per orb plus the base",
+   "sale": "Price check: same fractured mod as a base",
+   "risk": "High",
+   "route": "Fracture the T1",
+   "steps": [
+    "Search trade for rares with exactly four mods, one wanted T1 and three cheap ones",
+    "Check all four are fracturable: desecrated mods don't count and can't be fractured",
+    "Fracturing Orb. With four mods, the odds of locking the one you want are 1 in 4",
+    "If it locks the T1, list it as a fractured base or keep crafting. If not, resell at a small loss"
+   ],
+   "note": "Add an unrevealed abyssal mod first and some guides say the odds improve to 1 in 3, because it fills a slot without being fracturable. That was tested before 1.0, so check it on a cheap item.",
+   "materials": [
+    [
+     "Currency",
+     "fracturing-orb"
+    ]
+   ],
+   "estimate": {
+    "per": "per attempt, base not included",
+    "qty": {
+     "fracturing-orb": 1
+    }
+   },
+   "by": [
+    {
+     "name": "bugfree.gg: 1.0 crafting tricks",
+     "url": "https://bugfree.gg/guides/poe2-crafting-tricks-1-0"
+    },
+    {
+     "name": "Vulkk: desecration crafting",
+     "url": "https://vulkk.com/2025/09/05/path-of-exile-2-desecration-crafting-guide/"
+    }
+   ],
+   "minBankroll": 3
+  },
+  {
+   "id": "minion-sceptre",
+   "tier": 2,
+   "phase": "Any time",
+   "name": "+4 minion sceptre: buy, finish and sell",
+   "pick": false,
+   "base": "A sceptre with +4 to Level of all Minion Skills and open or junk slots",
+   "targets": "Spirit and minion damage on the other slots",
+   "buyers": "Minion Infernalists and other summoners",
+   "cost": "About 6 div for a finished +4 sceptre (ConquestCapped, Dec 16)",
+   "sale": "MinionCasualMaster reports 20 to 100% profit",
+   "risk": "Medium",
+   "route": "Finish the slots",
+   "steps": [
+    "Buy a +4 minion sceptre with open slots or obvious junk mods",
+    "Fill open slots with Exalted Orbs, using Sinistral or Dextral Exaltation to aim the side",
+    "Remove junk with an Orb of Annulment plus a Sinistral or Dextral Annulment omen",
+    "Divine Orb to max the numbers, then list"
+   ],
+   "materials": [
+    [
+     "Currency",
+     "exalted"
+    ],
+    [
+     "Ritual",
+     "omen-of-sinistral-exaltation"
+    ],
+    [
+     "Ritual",
+     "omen-of-dextral-exaltation"
+    ],
+    [
+     "Currency",
+     "annul"
+    ],
+    [
+     "Currency",
+     "divine"
+    ]
+   ],
+   "estimate": {
+    "per": "per sceptre, sceptre not included",
+    "qty": {
+     "exalted": 3,
+     "Ritual|omen-of-dextral-exaltation": 1,
+     "divine": 1
+    }
+   },
+   "by": [
+    {
+     "name": "MinionCasualMaster: +4 minion sceptre profit (video)",
+     "url": "https://www.youtube.com/watch?v=TOIvwOOmsD8"
+    },
+    {
+     "name": "ConquestCapped: Minion Infernalist costs",
+     "url": "https://conquestcapped.com/guides/path-of-exile-2/minion-infernalist-build/"
+    }
+   ],
+   "alts": [
+    {
+     "name": "Sanctify lottery",
+     "why": "High risk. bugfree.gg says Omen of Sanctification plus a Divine Orb on a +4 minion sceptre had about a 20% chance to reach +5, and a hit can be worth several hundred Divine. A miss that stays at +4 usually resold near cost.",
+     "steps": [
+      "Divine the +4 sceptre until its other numbers are good",
+      "Omen of Sanctification, then a Divine Orb",
+      "Sanctified items can't be crafted further, so sell or use it as is"
+     ],
+     "estimate": {
+      "per": "per attempt, sceptre not included",
+      "qty": {
+       "Ritual|omen-of-sanctification": 1,
+       "divine": 1
+      }
+     },
+     "materials": [
+      [
+       "Ritual",
+       "omen-of-sanctification"
+      ],
+      [
+       "Currency",
+       "divine"
+      ]
+     ]
+    }
+   ],
+   "minBankroll": 7
+  },
+  {
+   "id": "reforge-finish",
+   "tier": 2,
+   "phase": "Any time",
+   "name": "Reforge the last dead mod (Forgemarks)",
+   "pick": false,
+   "base": "A near-finished rare with one or two dead mods",
+   "targets": "Turn the dead mods into random fractured mods from the item's own pool",
+   "buyers": "Same buyers as the item itself",
+   "cost": "About 0.3 to 4 div per mark, by tier",
+   "sale": "Price check the finished item",
+   "risk": "High",
+   "route": "Mark and reforge",
+   "steps": [
+    "Pick the right material: Iron for weapons and quivers, Hide for armour and belts, Gold for rings and amulets, Raw Bloodstone for jewels",
+    "Use it on the item and choose the dead mod. You choose what goes, not what comes back",
+    "Mark more mods if you want. Then reforge at Varric's Reforging Bench",
+    "Each mark becomes a random fractured mod. An item can only be reforged once, and a fractured item can't be marked"
+   ],
+   "note": "Basic Forgemarks only work on items up to item level 64. Greater and Perfect marks roll from higher mod levels, so they are the ones for endgame items.",
+   "materials": [
+    [
+     "Forgemarks",
+     "sanguine-iron"
+    ],
+    [
+     "Forgemarks",
+     "incurable-hide"
+    ],
+    [
+     "Forgemarks",
+     "auric-gold"
+    ],
+    [
+     "Forgemarks",
+     "sovereign-iron"
+    ],
+    [
+     "Forgemarks",
+     "undying-hide"
+    ],
+    [
+     "Forgemarks",
+     "eternal-gold"
+    ]
+   ],
+   "estimate": {
+    "per": "per Greater mark on armour",
+    "qty": {
+     "Forgemarks|incurable-hide": 1
+    }
+   },
+   "by": [
+    {
+     "name": "ConquestCapped: Forgemarks and Reforging",
+     "url": "https://conquestcapped.com/guides/path-of-exile-2/crafting/"
+    },
+    {
+     "name": "Gamerblurb: Forgemark guide",
+     "url": "https://gamerblurb.com/articles/poe-2-forgemark-guide-how-to-use-forgemarks-10"
+    }
+   ],
+   "minBankroll": 1
+  },
+  {
+   "id": "sell-spoils",
+   "tier": 1,
+   "phase": "Any time",
+   "name": "Sell top reforging materials from war spoils",
+   "pick": true,
+   "base": "Conquerors war spoils and castle treasuries",
+   "targets": "Take the Perfect reforging materials when you get the choice",
+   "buyers": "Endgame crafters",
+   "cost": "Free while you play the league",
+   "sale": "Sovereign Iron, Undying Hide and Eternal Gold are the priciest (live prices below)",
+   "risk": "Low",
+   "route": "Take and sell",
+   "steps": [
+    "When war spoils offer a choice, take Sovereign Iron, Undying Hide or Eternal Gold first",
+    "Sell them on the Currency Exchange with a buy-order-style listing just under the market",
+    "Keep any you need for your own gear"
+   ],
+   "materials": [
+    [
+     "Forgemarks",
+     "sovereign-iron"
+    ],
+    [
+     "Forgemarks",
+     "undying-hide"
+    ],
+    [
+     "Forgemarks",
+     "eternal-gold"
+    ],
+    [
+     "Forgemarks",
+     "auric-gold"
+    ]
+   ],
+   "by": [
+    {
+     "name": "Timesaver: which war spoils to take",
+     "url": "https://timesaver.gg/blog/poe2-war-spoils-which-reward-to-take"
+    }
+   ],
+   "minBankroll": 0
+  },
+  {
+   "id": "fracture-big",
+   "tier": 3,
+   "phase": "Week 2 onward",
+   "name": "Fracture then fill: high-end gear",
+   "pick": false,
+   "base": "A base with one strong top-tier mod",
+   "targets": "Two locked or guaranteed T1s, then fill the rest",
+   "buyers": "Wealthy players chasing near-perfect items",
+   "cost": "About 50 div and up",
+   "sale": "Price check: depends on the item",
+   "risk": "High",
+   "route": "bugfree.gg route",
+   "steps": [
+    "Buy a base with one strong T1 and add a regular fourth mod so all four are fracturable",
+    "Fracturing Orb, hoping to lock the T1",
+    "Annul down to two mods: the fractured one plus one survivor",
+    "Chaos spam for a second T1 on the other side",
+    "Add one random filler mod on the fractured side",
+    "Essence with a Crystallisation omen: it removes the filler and adds a guaranteed mod",
+    "Finish with Perfect Exalted Orbs, then desecrate the last slot (Abyssal Echoes or Omen of Light if the reveal misses)"
+   ],
+   "materials": [
+    [
+     "Currency",
+     "fracturing-orb"
+    ],
+    [
+     "Currency",
+     "annul"
+    ],
+    [
+     "Currency",
+     "chaos"
+    ],
+    [
+     "Currency",
+     "perfect-exalted-orb"
+    ],
+    [
+     "Ritual",
+     "omen-of-light"
+    ]
+   ],
+   "estimate": {
+    "per": "rough, one pass",
+    "qty": {
+     "fracturing-orb": 1,
+     "annul": 2,
+     "chaos": 30,
+     "perfect-exalted-orb": 2
+    }
+   },
+   "by": [
+    {
+     "name": "bugfree.gg: 1.0 crafting tricks",
+     "url": "https://bugfree.gg/guides/poe2-crafting-tricks-1-0"
+    }
+   ],
+   "minBankroll": 50
+  },
+  {
+   "id": "amulet-plus3",
+   "tier": 4,
+   "phase": "Week 2 onward",
+   "name": "+3 skill Gold Amulets",
+   "pick": false,
+   "base": "Gold Amulet with a fractured +50 Spirit and +3 to a skill type",
+   "targets": "All-res suffix (Xoph's Catalysts), a desecrated suffix, essence prefixes, then a sanctify gamble for +4 or +5",
+   "buyers": "Top players",
+   "cost": "About 1,000 div budget",
+   "sale": "Slow sales. A +5 on the top melee amulet was estimated at 3,500+ div",
+   "risk": "Very high",
+   "route": "guides-factory summary",
+   "steps": [
+    "Start from a Gold Amulet with fractured +50 Spirit and +3 to a skill type",
+    "Fill suffixes first: all-resistance with Xoph's Catalysts, then a desecrated suffix",
+    "If the suffixes are good, build the prefixes with essences and 40% quality",
+    "Divine, anoint and sanctify, hoping the +3 becomes +4 or +5"
+   ],
+   "materials": [
+    [
+     "Breach",
+     "xophs-catalyst"
+    ],
+    [
+     "Abyss",
+     "preserved-collarbone"
+    ],
+    [
+     "Currency",
+     "divine"
+    ],
+    [
+     "Ritual",
+     "omen-of-sanctification"
+    ]
+   ],
+   "estimate": {
+    "per": "catalysts only",
+    "qty": {
+     "Breach|xophs-catalyst": 10
+    }
+   },
+   "by": [
+    {
+     "name": "guides-factory: +3 skill amulets (1.0)",
+     "url": "https://guides-factory.com/guides/poe2-amulet-crafting-guide"
+    }
+   ],
+   "minBankroll": 1000
+  }
+ ],
+ "avoid": [
+  [
+   "Essence of Hysteria on bought boots",
+   "A live craft finder had adding 30% movement speed with Hysteria and a Crystallisation omen at about a 1 div loss per pair at current prices. Check trade first: break-even is the base price plus about 1.7 div."
+  ],
+  [
+   "Basic Forgemarks on endgame items",
+   "Crimson Iron, Scarlet Hide and Vermilion Gold only work on items up to item level 64."
+  ],
+  [
+   "Whittling on cheap items",
+   "Omen of Whittling costs a few divines now, so save it for items worth far more."
+  ],
+  [
+   "Spending your whole bankroll on one craft",
+   "With about 15 div, run one or two crafts at a time and sell before starting the next."
+  ]
+ ],
+ "selling": [
+  [
+   "Price off live listings",
+   "Find the cheapest 5 to 10 similar items and list just under them."
+  ],
+  [
+   "Keep a margin",
+   "A common rule: keep your total crafting spend under about 60% of a conservative resale price."
+  ],
+  [
+   "Log every craft",
+   "Add each batch on the Portfolio tab so you can see which craft really earns."
+  ],
+  [
+   "Move on when it stalls",
+   "If an item hasn't sold in a few hours, cut the price."
+  ]
+ ],
+ "sources": [
+  {
+   "title": "ConquestCapped: PoE 2 crafting guide (1.0)",
+   "url": "https://conquestcapped.com/guides/path-of-exile-2/crafting/"
+  },
+  {
+   "title": "bugfree.gg: 1.0 crafting tricks",
+   "url": "https://bugfree.gg/guides/poe2-crafting-tricks-1-0"
+  },
+  {
+   "title": "RankedBoost: boots crafting (1.0)",
+   "url": "https://rankedboost.com/path-of-exile-2/crafting/how-to-craft-boots/"
+  },
+  {
+   "title": "Timesaver: crafting methods",
+   "url": "https://timesaver.gg/tools/poe-2/crafting"
+  },
+  {
+   "title": "Timesaver: war spoils",
+   "url": "https://timesaver.gg/blog/poe2-war-spoils-which-reward-to-take"
+  },
+  {
+   "title": "Fextralife: crafting (Forgemarks, Bloodvials)",
+   "url": "https://pathofexile2.wiki.fextralife.com/Crafting"
+  },
+  {
+   "title": "Gamerblurb: Forgemark guide",
+   "url": "https://gamerblurb.com/articles/poe-2-forgemark-guide-how-to-use-forgemarks-10"
+  },
+  {
+   "title": "MMOGah: 1.0 money making (60% rule)",
+   "url": "https://www.mmogah.com/news/path-of-exile-2/poe-2-10-top-5-currency-farming-methods-how-to-make-100-divines-fast"
+  },
+  {
+   "title": "poebuilds.cc: 1.0 crafting videos",
+   "url": "https://www.poebuilds.cc/poe2/crafting"
+  },
+  {
+   "title": "guides-factory: +3 skill amulets",
+   "url": "https://guides-factory.com/guides/poe2-amulet-crafting-guide"
+  }
+ ],
+ "estimateNote": "Estimates use average currency per finished item at live prices. Your luck will vary.",
+ "routesNote": "Routes are our summary of each method. Creators' exact steps may differ, so check their guides before a big batch.",
+ "aliases": [
+  [
+   "Perfect Orbs? of Transmutation",
+   "Currency|perfect-orb-of-transmutation"
+  ],
+  [
+   "Perfect Orbs? of Augmentation",
+   "Currency|perfect-orb-of-augmentation"
+  ],
+  [
+   "Perfect Regal Orbs?",
+   "Currency|perfect-regal-orb"
+  ],
+  [
+   "Perfect Exalted Orbs?",
+   "Currency|perfect-exalted-orb"
+  ],
+  [
+   "Perfect Chaos Orbs?",
+   "Currency|perfect-chaos-orb"
+  ],
+  [
+   "Omen of Greater Exaltation",
+   "Ritual|omen-of-greater-exaltation"
+  ],
+  [
+   "Omen of Dextral Erasure",
+   "Ritual|omen-of-dextral-erasure"
+  ],
+  [
+   "Omen of Sinistral or Dextral Crystallisation",
+   "Ritual|omen-of-sinistral-crystallisation"
+  ],
+  [
+   "Crystallisation omen",
+   "Ritual|omen-of-dextral-crystallisation"
+  ],
+  [
+   "Sinistral or Dextral Exaltation",
+   "Ritual|omen-of-sinistral-exaltation"
+  ],
+  [
+   "Sinistral Exaltation",
+   "Ritual|omen-of-sinistral-exaltation"
+  ],
+  [
+   "Sinistral or Dextral Annulment omen",
+   "Ritual|omen-of-sinistral-annulment"
+  ],
+  [
+   "Omen of Abyssal Echoes",
+   "Ritual|omen-of-abyssal-echoes"
+  ],
+  [
+   "Abyssal Echoes",
+   "Ritual|omen-of-abyssal-echoes"
+  ],
+  [
+   "Omen of Light",
+   "Ritual|omen-of-light"
+  ],
+  [
+   "Omen of Sanctification",
+   "Ritual|omen-of-sanctification"
+  ],
+  [
+   "Omen of Whittling",
+   "Ritual|omen-of-whittling"
+  ],
+  [
+   "Orbs? of Transmutation",
+   "Currency|transmute"
+  ],
+  [
+   "Orbs? of Augmentation",
+   "Currency|aug"
+  ],
+  [
+   "Orbs? of Annulment",
+   "Currency|annul"
+  ],
+  [
+   "Annul",
+   "Currency|annul"
+  ],
+  [
+   "Regal Orbs?",
+   "Currency|regal"
+  ],
+  [
+   "Exalted Orbs?",
+   "Currency|exalted"
+  ],
+  [
+   "Chaos Orbs?",
+   "Currency|chaos"
+  ],
+  [
+   "Chaos spam",
+   "Currency|chaos"
+  ],
+  [
+   "Divine Orbs?",
+   "Currency|divine"
+  ],
+  [
+   "Divine",
+   "Currency|divine"
+  ],
+  [
+   "Fracturing Orbs?",
+   "Currency|fracturing-orb"
+  ],
+  [
+   "Artificer's Orbs?",
+   "Currency|artificers"
+  ],
+  [
+   "Armourer's Scraps?",
+   "Currency|scrap"
+  ],
+  [
+   "Transmute",
+   "Currency|transmute"
+  ],
+  [
+   "Augment",
+   "Currency|aug"
+  ],
+  [
+   "Essence of the Body",
+   "Essences|essence-of-the-body"
+  ],
+  [
+   "Greater Essence of Grounding",
+   "Essences|greater-essence-of-grounding"
+  ],
+  [
+   "Preserved Rib",
+   "Abyss|preserved-rib"
+  ],
+  [
+   "Preserved Collarbones?",
+   "Abyss|preserved-collarbone"
+  ],
+  [
+   "Sovereign Iron",
+   "Forgemarks|sovereign-iron"
+  ],
+  [
+   "Undying Hide",
+   "Forgemarks|undying-hide"
+  ],
+  [
+   "Eternal Gold",
+   "Forgemarks|eternal-gold"
+  ],
+  [
+   "Raw Bloodstone",
+   "Forgemarks|raw-bloodstone"
+  ],
+  [
+   "Xoph's Catalysts?",
+   "Breach|xophs-catalyst"
+  ]
+ ],
+ "mechanics": [
+  {
+   "group": "Rarity and modifier orbs",
+   "blurb": "Greater and Perfect versions only roll mods of at least a set level, which is how you aim for top tiers.",
+   "items": [
+    {
+     "name": "Orb of Transmutation",
+     "does": "Normal to Magic with one mod.",
+     "rules": "Greater: min mod level 44. Perfect: min mod level 70.",
+     "keys": [
+      "Currency|transmute",
+      "Currency|greater-orb-of-transmutation",
+      "Currency|perfect-orb-of-transmutation"
+     ]
+    },
+    {
+     "name": "Orb of Augmentation",
+     "does": "Adds a mod to a Magic item with a free slot.",
+     "rules": "Greater and Perfect versions roll higher mods.",
+     "keys": [
+      "Currency|aug",
+      "Currency|greater-orb-of-augmentation",
+      "Currency|perfect-orb-of-augmentation"
+     ]
+    },
+    {
+     "name": "Regal Orb",
+     "does": "Magic to Rare, keeps the mods and adds one.",
+     "rules": "Greater: min level 35. Perfect: min level 50.",
+     "keys": [
+      "Currency|regal",
+      "Currency|greater-regal-orb",
+      "Currency|perfect-regal-orb"
+     ]
+    },
+    {
+     "name": "Orb of Alchemy",
+     "does": "Normal or Magic to Rare with 4 random mods.",
+     "rules": "Old mods are lost.",
+     "keys": [
+      "Currency|alch"
+     ]
+    },
+    {
+     "name": "Exalted Orb",
+     "does": "Adds a random mod to a Rare.",
+     "rules": "Greater and Perfect roll higher mods.",
+     "keys": [
+      "Currency|exalted",
+      "Currency|greater-exalted-orb",
+      "Currency|perfect-exalted-orb"
+     ]
+    },
+    {
+     "name": "Chaos Orb",
+     "does": "Removes a random mod and adds one.",
+     "rules": "Greater and Perfect roll higher mods.",
+     "keys": [
+      "Currency|chaos",
+      "Currency|greater-chaos-orb",
+      "Currency|perfect-chaos-orb"
+     ]
+    },
+    {
+     "name": "Orb of Annulment",
+     "does": "Removes a random mod.",
+     "rules": "Steer it with the Annulment omens or Omen of Light.",
+     "keys": [
+      "Currency|annul"
+     ]
+    },
+    {
+     "name": "Divine Orb",
+     "does": "Rerolls mod values within their tiers.",
+     "rules": "",
+     "keys": [
+      "Currency|divine"
+     ]
+    },
+    {
+     "name": "Orb of Chance",
+     "does": "Can turn a Normal item into a Unique.",
+     "rules": "Omen of the Ancients works with it.",
+     "keys": [
+      "Currency|chance"
+     ]
+    },
+    {
+     "name": "Fracturing Orb",
+     "does": "Locks a random mod on a Rare so it can never change.",
+     "rules": "Needs 4+ fracturable mods. Desecrated mods can't be fractured.",
+     "keys": [
+      "Currency|fracturing-orb"
+     ]
+    },
+    {
+     "name": "Hinekora's Lock",
+     "does": "Previews the result of the next currency.",
+     "rules": "Any change removes the preview.",
+     "keys": [
+      "Currency|hinekoras-lock"
+     ]
+    },
+    {
+     "name": "Mirror of Kalandra",
+     "does": "Copies a non-unique item.",
+     "rules": "The copy can never be changed.",
+     "keys": [
+      "Currency|mirror"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Essences",
+   "blurb": "One crafted mod per item, so a Perfect Essence can't follow a normal one.",
+   "items": [
+    {
+     "name": "Lesser, normal and Greater Essences",
+     "does": "Turn a Magic item Rare and add a guaranteed mod.",
+     "rules": "",
+     "keys": [
+      "Essences|essence-of-the-body",
+      "Essences|greater-essence-of-grounding",
+      "Essences|greater-essence-of-haste"
+     ]
+    },
+    {
+     "name": "Perfect and special Essences",
+     "does": "Work on Rares: remove a random mod and add a guaranteed one.",
+     "rules": "Pair with a Crystallisation omen to choose the side that loses a mod.",
+     "keys": [
+      "Essences|perfect-essence-of-battle",
+      "Essences|essence-of-hysteria",
+      "Essences|essence-of-horror"
+     ]
+    },
+    {
+     "name": "Essence of the Breach",
+     "does": "Adds +20% maximum quality on jewellery.",
+     "rules": "In 1.0 it lands as a fractured mod that can't be removed.",
+     "keys": [
+      "Essences|essence-of-the-breach"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Crafting omens",
+   "blurb": "Sinistral means prefix, Dextral means suffix. Use the omen, then the currency it changes.",
+   "items": [
+    {
+     "name": "Omen of Sinistral / Dextral Exaltation",
+     "does": "Next Exalted Orb adds only a prefix or only a suffix.",
+     "rules": "",
+     "keys": [
+      "Ritual|omen-of-sinistral-exaltation",
+      "Ritual|omen-of-dextral-exaltation"
+     ]
+    },
+    {
+     "name": "Omen of Greater Exaltation",
+     "does": "Next Exalted Orb adds two mods.",
+     "rules": "",
+     "keys": [
+      "Ritual|omen-of-greater-exaltation"
+     ]
+    },
+    {
+     "name": "Omen of Catalysing Exaltation",
+     "does": "Exalted Orb uses Catalyst quality to favour that mod type.",
+     "rules": "",
+     "keys": [
+      "Ritual|omen-of-catalysing-exaltation"
+     ]
+    },
+    {
+     "name": "Omen of Homogenising Exaltation",
+     "does": "Exalted Orb adds a mod of a type already on the item.",
+     "rules": "Not on the exchange.",
+     "keys": []
+    },
+    {
+     "name": "Omen of Sinistral / Dextral Annulment",
+     "does": "Annulment removes only a prefix or only a suffix.",
+     "rules": "",
+     "keys": [
+      "Ritual|omen-of-sinistral-annulment",
+      "Ritual|omen-of-dextral-annulment"
+     ]
+    },
+    {
+     "name": "Omen of Sinistral / Dextral Erasure",
+     "does": "Chaos Orb removes only a prefix or only a suffix.",
+     "rules": "",
+     "keys": [
+      "Ritual|omen-of-sinistral-erasure",
+      "Ritual|omen-of-dextral-erasure"
+     ]
+    },
+    {
+     "name": "Omen of Whittling",
+     "does": "Chaos Orb removes the lowest-level mod.",
+     "rules": "",
+     "keys": [
+      "Ritual|omen-of-whittling"
+     ]
+    },
+    {
+     "name": "Omen of Sinistral / Dextral Coronation",
+     "does": "Regal Orb adds only a prefix or only a suffix.",
+     "rules": "Not on the exchange.",
+     "keys": []
+    },
+    {
+     "name": "Omen of Sinistral / Dextral Crystallisation",
+     "does": "A Perfect or Corrupted Essence, or an Alloy, removes only a prefix or only a suffix.",
+     "rules": "",
+     "keys": [
+      "Ritual|omen-of-sinistral-crystallisation",
+      "Ritual|omen-of-dextral-crystallisation"
+     ]
+    },
+    {
+     "name": "Omen of Light",
+     "does": "Annulment removes only the desecrated mod.",
+     "rules": "",
+     "keys": [
+      "Ritual|omen-of-light"
+     ]
+    },
+    {
+     "name": "Omen of Sanctification",
+     "does": "Used with a Divine Orb to sanctify an item.",
+     "rules": "Sanctified items can't be crafted further.",
+     "keys": [
+      "Ritual|omen-of-sanctification"
+     ]
+    },
+    {
+     "name": "Omen of the Ancients",
+     "does": "Works with an Orb of Chance to upgrade an item into a random unique.",
+     "rules": "",
+     "keys": [
+      "Ritual|omen-of-the-ancients"
+     ]
+    },
+    {
+     "name": "Omen of Putrefaction",
+     "does": "Corrupts the item.",
+     "rules": "",
+     "keys": [
+      "Ritual|omen-of-putrefaction"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Desecration (Abyssal bones)",
+   "blurb": "Bones add a hidden desecrated mod. Reveal it at the Well of Souls and pick one of three.",
+   "items": [
+    {
+     "name": "Jawbone, Rib, Collarbone, Cranium",
+     "does": "Jawbone: weapons and quivers. Rib: armour. Collarbone: amulets, rings, belts. Cranium: jewels.",
+     "rules": "Fills a free slot, or removes a random mod first. One desecrated mod per item.",
+     "keys": [
+      "Abyss|preserved-jawbone",
+      "Abyss|preserved-rib",
+      "Abyss|preserved-collarbone",
+      "Abyss|preserved-cranium"
+     ]
+    },
+    {
+     "name": "Gnawed and Ancient bones",
+     "does": "Gnawed work up to item level 64. Ancient only roll level 40+ mods.",
+     "rules": "",
+     "keys": [
+      "Abyss|gnawed-rib",
+      "Abyss|ancient-jawbone",
+      "Abyss|ancient-rib",
+      "Abyss|ancient-collarbone"
+     ]
+    },
+    {
+     "name": "Omen of Sinistral / Dextral Necromancy",
+     "does": "Forces the bone's mod to be a prefix or a suffix.",
+     "rules": "",
+     "keys": [
+      "Ritual|omen-of-sinistral-necromancy",
+      "Ritual|omen-of-dextral-necromancy"
+     ]
+    },
+    {
+     "name": "Omen of Abyssal Echoes",
+     "does": "Rerolls the three offered mods once.",
+     "rules": "",
+     "keys": [
+      "Ritual|omen-of-abyssal-echoes"
+     ]
+    },
+    {
+     "name": "Omens of the Sovereign, Liege and Blackblooded",
+     "does": "Steer which Abyssal lord's mods the reveal offers.",
+     "rules": "Check the in-game text for which lord each one picks.",
+     "keys": [
+      "Ritual|omen-of-the-sovereign",
+      "Ritual|omen-of-the-liege",
+      "Ritual|omen-of-the-blackblooded"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Reforging (Conquerors of Wraeclast)",
+   "blurb": "You choose which mod is removed, not what replaces it. One reforge per item.",
+   "items": [
+    {
+     "name": "Weapon Forgemarks",
+     "does": "Crimson Iron, then Sanguine Iron (Greater), then Sovereign Iron (Perfect). Weapons and quivers.",
+     "rules": "Basic marks: items up to item level 64. Greater: mod level 35+. Perfect: 50+.",
+     "keys": [
+      "Forgemarks|crimson-iron",
+      "Forgemarks|sanguine-iron",
+      "Forgemarks|sovereign-iron"
+     ]
+    },
+    {
+     "name": "Armour Forgemarks",
+     "does": "Scarlet Hide, Incurable Hide, Undying Hide. Armour and belts.",
+     "rules": "",
+     "keys": [
+      "Forgemarks|scarlet-hide",
+      "Forgemarks|incurable-hide",
+      "Forgemarks|undying-hide"
+     ]
+    },
+    {
+     "name": "Jewellery Forgemarks",
+     "does": "Vermilion Gold, Auric Gold, Eternal Gold. Rings and amulets.",
+     "rules": "",
+     "keys": [
+      "Forgemarks|vermilion-gold",
+      "Forgemarks|auric-gold",
+      "Forgemarks|eternal-gold"
+     ]
+    },
+    {
+     "name": "Raw Bloodstone",
+     "does": "Forgemark for rare jewels.",
+     "rules": "No Greater or Perfect version.",
+     "keys": [
+      "Forgemarks|raw-bloodstone"
+     ]
+    },
+    {
+     "name": "Upgrading Forgemarks (Sanguar Resin, Thread, Oil)",
+     "does": "Raise a marked mod one tier without rerolling it.",
+     "rules": "Only work up to item level 35.",
+     "keys": [
+      "Forgemarks|crimson-copper",
+      "Forgemarks|crimson-leather",
+      "Forgemarks|crimson-silver"
+     ]
+    },
+    {
+     "name": "Bloodvials (Komaki, Eldra, Rithva, Sevira)",
+     "does": "Mark one suffix and reforge it into a fractured build-specific effect.",
+     "rules": "Drop from endgame Sanguar bosses. Modifier level 65+.",
+     "keys": [
+      "Forgemarks|bloodvial-of-komaki",
+      "Forgemarks|bloodvial-of-eldra",
+      "Forgemarks|bloodvial-of-rithva",
+      "Forgemarks|bloodvial-of-sevira"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Catalysts (Breach)",
+   "blurb": "Quality on rings and amulets that boosts matching mods.",
+   "items": [
+    {
+     "name": "Catalysts",
+     "does": "Add quality to rings and amulets. A new type replaces the old quality.",
+     "rules": "Refined Catalysts work on jewels.",
+     "keys": [
+      "Breach|xophs-catalyst",
+      "Breach|tuls-catalyst",
+      "Breach|eshs-catalyst",
+      "Breach|flesh-catalyst",
+      "Breach|reaver-catalyst"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Quality, sockets and corruption",
+   "blurb": "",
+   "items": [
+    {
+     "name": "Whetstone, Etcher, Scrap",
+     "does": "Quality for martial weapons, caster weapons and armour.",
+     "rules": "",
+     "keys": [
+      "Currency|whetstone",
+      "Currency|etcher",
+      "Currency|scrap"
+     ]
+    },
+    {
+     "name": "Artificer's Orb",
+     "does": "Adds an augment socket.",
+     "rules": "Up to 2 on body armour and two-handed weapons, 1 on most others.",
+     "keys": [
+      "Currency|artificers"
+     ]
+    },
+    {
+     "name": "Vaal Infusers",
+     "does": "Push quality up to 10% past max, with a chance to corrupt.",
+     "rules": "Slot-specific. Need 20% quality first. Hard cap 50%.",
+     "keys": [
+      "Currency|vaal-blacksmiths-infuser",
+      "Currency|vaal-armourers-infuser",
+      "Currency|vaal-catalysing-infuser"
+     ]
+    },
+    {
+     "name": "Vaal Orb",
+     "does": "Corrupts with an unpredictable result.",
+     "rules": "Always the last step.",
+     "keys": [
+      "Currency|vaal"
+     ]
+    },
+    {
+     "name": "Vaal Cultivation Orb",
+     "does": "Used for corrupting Uniques.",
+     "rules": "",
+     "keys": [
+      "Currency|vaal-cultivation-orb"
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Benches",
+   "blurb": "",
+   "items": [
+    {
+     "name": "Salvage Bench",
+     "does": "Breaks quality gear into quality currency and socketed gear into Artificer's Shards.",
+     "rules": "",
+     "keys": []
+    },
+    {
+     "name": "Forgemaster's Bench",
+     "does": "Three same-base, same-rarity items into one new item, three Waystones into one of the next tier, and swaps for spare essences, runes, soul cores and catalysts.",
+     "rules": "",
+     "keys": []
+    },
+    {
+     "name": "Recombinator",
+     "does": "Removed.",
+     "rules": "",
+     "keys": []
+    }
+   ]
+  },
+  {
+   "group": "Also on the exchange",
+   "blurb": "New currencies our sources don't explain yet. Check the in-game text before buying.",
+   "items": [
+    {
+     "name": "Architect's Orb",
+     "does": "Not covered by our sources.",
+     "rules": "",
+     "keys": [
+      "Currency|architects-orb"
+     ]
+    },
+    {
+     "name": "Orb of Extraction",
+     "does": "Not covered by our sources.",
+     "rules": "",
+     "keys": [
+      "Currency|orb-of-extraction"
+     ]
+    },
+    {
+     "name": "Crystallised Corruption",
+     "does": "Not covered by our sources.",
+     "rules": "",
+     "keys": [
+      "Currency|crystallised-corruption"
+     ]
+    },
+    {
+     "name": "Core Destabiliser",
+     "does": "Not covered by our sources.",
+     "rules": "",
+     "keys": [
+      "Currency|core-destabiliser"
+     ]
+    },
+    {
+     "name": "Perfect Jeweller's Orb",
+     "does": "Socket-related (Jeweller's Orbs).",
+     "rules": "",
+     "keys": [
+      "Currency|perfect-jewellers-orb"
+     ]
+    }
+   ]
+  }
+ ]
+}

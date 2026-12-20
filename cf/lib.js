@@ -1,7 +1,7 @@
 // Shared helpers for the Cloudflare Pages Functions (same behaviour as api/_lib.js on Vercel).
 
 // Files the site is allowed to read and write. They live in data/user/ in the repo.
-export const USER_FILES = ['watchlist', 'portfolio', 'builds', 'notes'];
+export const USER_FILES = ['watchlist', 'portfolio', 'builds', 'notes', 'networth'];
 
 export const json = (body, status = 200, headers = {}) =>
   new Response(JSON.stringify(body), {

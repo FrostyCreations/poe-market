@@ -30,12 +30,12 @@ export const GAMES = {
     label: 'Path of Exile 2',
     exchangeTypes: [
       'Currency', 'Fragments', 'Runes', 'Essences', 'Ritual', 'Breach', 'Delirium', 'Abyss',
-      'SoulCores', 'Expedition', 'UncutGems', 'Idols', 'LineageSupportGems', 'Verisium',
+      'SoulCores', 'Expedition', 'UncutGems', 'Idols', 'LineageSupportGems', 'Verisium', 'Forgemarks',
     ],
     itemTypes: [],
     groups: [
       ['General', ['Currency', 'Fragments', 'Runes', 'Essences', 'SoulCores', 'Idols']],
-      ['League mechanics', ['Ritual', 'Breach', 'Delirium', 'Abyss', 'Expedition', 'Verisium']],
+      ['League mechanics', ['Forgemarks', 'Ritual', 'Breach', 'Delirium', 'Abyss', 'Expedition', 'Verisium']],
       ['Gems', ['UncutGems', 'LineageSupportGems']],
     ],
     units: ['exalted', 'chaos', 'divine'],
@@ -54,7 +54,7 @@ export const TYPE_LABELS = {
   ValdoMap: "Valdo's Maps", ScryingOrb: 'Scrying Orbs', Temple: 'Temples', Vial: 'Vials', Memory: 'Memories',
   Astrolabe: 'Astrolabes', Ducat: 'Ducats', EnshroudingCrystal: 'Enshrouding Crystals', DjinnCoin: 'Djinn Coins',
   ForbiddenJewel: 'Forbidden Jewels', UniqueTincture: 'Unique Tinctures', UniqueRelic: 'Unique Relics',
-  ImbuedGem: 'Imbued Gems', ShrineBell: 'Shrine Bells', Coffin: 'Corpses', Viscera: 'Viscera', Thread: 'Threads', UncutGems: 'Uncut Gems', LineageSupportGems: 'Lineage Supports',
+  ImbuedGem: 'Imbued Gems', ShrineBell: 'Shrine Bells', Coffin: 'Corpses', Viscera: 'Viscera', Thread: 'Threads', UncutGems: 'Uncut Gems', LineageSupportGems: 'Lineage Supports', Forgemarks: 'Forgemarks & Bloodvials', Ritual: 'Omens & Ritual',
 };
 
 export const label = (t) => TYPE_LABELS[t] || t.replace(/([a-z])([A-Z])/g, '$1 $2');

@@ -425,3 +425,23 @@ svg.zoomed .at-labels text.minor { display: inline; }
 .fl-rx { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .fl-rx:last-child { border-bottom: 0; }
 .fl-rx code { display: block; margin: 4px 0; padding: 6px 8px; background: #050505; border: 1px solid var(--line); border-radius: 6px; color: var(--gold2); font-size: 14px; user-select: all; }
+
+/* Net worth */
+.nw-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+.nw-stats .stat { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.nw-stats .stat b { margin: 2px 0; }
+.nw-note { margin: 10px 0 0; }
+.nw-qty { width: 96px; text-align: right; }
+
+/* PoE 2 crafting: bankroll and mechanics */
+.bankroll { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bankroll input { width: 90px; }
+.craft-card.over-budget { opacity: .55; }
+.craft-card.over-budget:hover { opacity: 1; }
+.tag.fits { color: var(--pos); border-color: #2f4a26; }
+.mech-group { margin-bottom: 18px; }
+.mech-group h3 { margin-bottom: 4px; }
+.mech-table td { vertical-align: top; }
+.mech-table td:first-child { min-width: 220px; }
+.mech-table .cur-link { margin: 0 4px 4px 0; }
+.nw-stats .stat b .price, .nw-stats .stat b .price * { color: inherit; font-size: inherit; }

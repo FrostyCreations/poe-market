@@ -12,16 +12,17 @@ let tab = 'profit';
 let tierSel = 0;
 const gemOpt = { q: '', minList: 5, p21: 12.5, pDown: 12.5, sort: 'vaalOwn', dir: -1 };
 
+const POE2_TABS = { profit: 'Profit crafts', mechanics: 'Every 1.0 crafting option' };
+
 export async function render(view, { token }) {
-  if (state.game !== 'poe1') {
-    view.innerHTML = `<div class="panel"><h2>Crafting</h2><p class="muted">poe.ninja only publishes gem, beast, cluster and base prices for Path of Exile 1. Switch to PoE 1 to use these calculators. For PoE 2, use the Market tab (Uncut Gems, Runes, Essences).</p></div>`;
-    return;
-  }
+  const poe2 = state.game === 'poe2';
+  const list = poe2 ? POE2_TABS : tabs;
+  if (!list[tab]) tab = 'profit';
   view.innerHTML = `
     <div class="panel">
       <h2>Crafting</h2>
-      <div class="muted small">Live ${esc(state.league)} prices. Use these to decide what to craft and sell in week 1.</div>
-      <div class="pills" id="ctabs">${Object.entries(tabs).map(([k, v]) => `<button class="pill ${k === tab ? 'active' : ''}" data-t="${k}">${v}</button>`).join('')}</div>
+      <div class="muted small">Live ${esc(state.league)} prices. ${poe2 ? 'Pick crafts that fit your bankroll, then price check the result on trade.' : 'Use these to decide what to craft and sell in week 1.'}</div>
+      <div class="pills" id="ctabs">${Object.entries(list).map(([k, v]) => `<button class="pill ${k === tab ? 'active' : ''}" data-t="${k}">${v}</button>`).join('')}</div>
       <div id="cbody"><div class="loading">Loading…</div></div>
     </div>`;
   $('#ctabs', view).onclick = (e) => {
@@ -39,6 +40,7 @@ async function draw(view, token) {
   body.innerHTML = '<div class="loading">Loading…</div>';
   try {
     if (tab === 'profit') await profit(body, token, view);
+    else if (tab === 'mechanics') await mechanics(body, token);
     else if (tab === 'gems') await gems(body, token);
     else if (tab === 'beasts') await simple(body, token, 'Beast', 'Beasts are captured with Einhar and used in Bestiary crafts. Last league, Fenumal Plagued Arachnid went from 8c on day 3 to 220c by day 14.');
     else if (tab === 'clusters') await simple(body, token, 'ClusterJewel', 'Cluster jewels for the popular builds sell at a big premium in week 1. Variant shows the passive count; level is the item level.');
@@ -76,39 +78,64 @@ const ALIASES = [
   ['Chaos reforge', 'Currency|chaos'],
   ['Chaos Orbs?', 'Currency|chaos'],
 ];
-const ALIAS_RE = new RegExp(`\\b(${ALIASES.map(([a]) => a).join('|')})\\b`, 'gi');
-const aliasKey = (word) => ALIASES.find(([a]) => new RegExp(`^${a}$`, 'i').test(word))?.[1];
+const aliasTools = (list) => ({
+  re: new RegExp(`\\b(${list.map(([a]) => a).join('|')})\\b`, 'gi'),
+  key: (word) => list.find(([a]) => new RegExp(`^${a}$`, 'i').test(word))?.[1],
+});
 
 function leagueSlug() {
-  return state.leagues.poe1.find((l) => l.name === state.league)?.url || state.league.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return state.leagues[state.game].find((l) => l.name === state.league)?.url || state.league.toLowerCase().replace(/[^a-z0-9]/g, '');
 }
+const kebab = (t) => t.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
 function ninjaUrl(r) {
-  const cat = NINJA_PATH[r.type];
-  return cat && r.detailsId ? `https://poe.ninja/poe1/economy/${leagueSlug()}/${cat}/${r.detailsId}` : 'https://poe.ninja/poe1/economy';
+  const g = state.game;
+  const cat = g === 'poe2' ? kebab(r.type) : NINJA_PATH[r.type];
+  return cat && r.detailsId ? `https://poe.ninja/${g}/economy/${leagueSlug()}/${cat}/${r.detailsId}` : `https://poe.ninja/${g}/economy`;
+}
+
+// Live prices for a set of "Type|id" keys, plus the PoE 1 aliases when needed.
+async function livePrices(keys, token) {
+  const types = [...new Set([...keys].map((k) => k.split('|')[0]))];
+  const live = {};
+  await Promise.all(types.map(async (t) => {
+    try {
+      const d = await loadCategory(state.game, state.league, t);
+      for (const r of d.rows) live[`${t}|${r.id}`] = r;
+    } catch {}
+  }));
+  return token() ? live : null;
+}
+
+function bankroll() {
+  const v = parseFloat(localStorage.getItem(`bankroll-${state.game}`));
+  return isFinite(v) ? v : 15;
 }
 
 const qkey = (id) => (id.includes('|') ? id : `Currency|${id}`);
 
 async function profit(body, token) {
-  const c = await fetch('/data/crafts.json').then((r) => r.json());
+  const poe2 = state.game === 'poe2';
+  const c = await fetch(poe2 ? '/data/crafts-poe2.json' : '/data/crafts.json').then((r) => r.json());
   if (!token()) return;
+  const aliasList = poe2 ? c.aliases || [] : ALIASES;
+  const { re: ALIAS_RE, key: aliasKey } = aliasTools(aliasList);
   // Every craft has a main route plus optional alternatives, all with the same shape.
   const routesOf = (x) => [{ name: x.route || 'Main route', steps: x.steps, estimate: x.estimate, materials: x.materials, note: x.note }, ...(x.alts || [])];
   const allRoutes = c.crafts.flatMap(routesOf);
-  const keys = new Set([...allRoutes.flatMap((r) => (r.materials || []).map((m) => m.join('|'))), ...ALIASES.map((a) => a[1]),
-    ...allRoutes.flatMap((r) => Object.keys(r.estimate?.qty || {}).map(qkey))]);
-  const types = [...new Set([...keys].map((k) => k.split('|')[0]))];
-  const live = {};
-  await Promise.all(types.map(async (t) => {
-    try {
-      const d = await loadCategory('poe1', state.league, t);
-      for (const r of d.rows) live[`${t}|${r.id}`] = r;
-    } catch {}
-  }));
-  if (!token()) return;
+  const keys = new Set([...allRoutes.flatMap((r) => (r.materials || []).map((m) => m.join('|'))), ...aliasList.map((a) => a[1]),
+    ...allRoutes.flatMap((r) => Object.keys(r.estimate?.qty || {}).map(qkey)), 'Currency|divine']);
+  const live = await livePrices(keys, token);
+  if (!live) return;
   const sec = secondaryUnit();
+  // PoE 1 crafts are costed in chaos, PoE 2 crafts in divines.
+  const baseUnit = poe2 ? 'divine' : 'chaos';
+  const valOf = (r) => (poe2 ? r?.div : r?.chaos);
   const divChaos = live['Currency|divine']?.chaos;
-  const both = (chaos) => `${price(chaos, 'chaos')}${divChaos ? ` <span class="muted">· ${price(chaos / divChaos, 'divine')}</span>` : ''}`;
+  const toDivines = (v) => (poe2 ? v : divChaos ? v / divChaos : null);
+  const both = (v) => (poe2
+    ? `${price(v, 'divine')}${state.divRate?.exalted ? ` <span class="muted">· ${price(v * state.divRate.exalted, 'exalted')}</span>` : ''}`
+    : `${price(v, 'chaos')}${divChaos ? ` <span class="muted">· ${price(v / divChaos, 'divine')}</span>` : ''}`);
+  let budget = bankroll();
 
   // An inline currency link: icon + name, opens the price history (poe.ninja on middle click).
   const chip = (key, label, withPrice) => {
@@ -119,6 +146,7 @@ async function profit(body, token) {
   };
   const linkify = (text) => {
     let out = '', last = 0;
+    if (!aliasList.length) return esc(text);
     for (const m of text.matchAll(ALIAS_RE)) {
       out += esc(text.slice(last, m.index));
       const key = aliasKey(m[0]);
@@ -132,9 +160,10 @@ async function profit(body, token) {
     let total = 0, missing = false;
     const parts = Object.entries(q).map(([id, n]) => {
       const r = live[qkey(id)];
-      if (!r?.chaos) { missing = true; return ''; }
-      total += n * r.chaos;
-      return `<li>${chip(qkey(id), `${n} × ${r.name}`, false)}<span>${price(n * r.chaos, 'chaos')}</span></li>`;
+      const v = valOf(r);
+      if (!v) { missing = true; return ''; }
+      total += n * v;
+      return `<li>${chip(qkey(id), `${n} × ${r.name}`, false)}<span>${price(n * v, baseUnit)}</span></li>`;
     }).join('');
     return { total, missing, parts };
   };
@@ -158,12 +187,16 @@ async function profit(body, token) {
     const routes = routesOf(x);
     const tabs = routes.length > 1 ? `<div class="route-tabs" role="tablist">${routes.map((r, i) => {
       const t = estimate(r).total;
-      return `<button class="route-tab ${i ? '' : 'active'}" data-i="${i}" role="tab"><span>${esc(r.name)}</span><small>${t ? price(t, 'chaos') : i ? 'Alternative' : 'Main'}</small></button>`;
+      return `<button class="route-tab ${i ? '' : 'active'}" data-i="${i}" role="tab"><span>${esc(r.name)}</span><small>${t ? price(t, baseUnit) : i ? 'Alternative' : 'Main'}</small></button>`;
     }).join('')}</div>` : '';
     const hay = [x.name, x.base, x.targets, ...(x.by || []).map((b) => b.name), ...routes.map((r) => r.name)].join(' ').toLowerCase();
+    const est = estimate(routes[0]);
+    // What it takes to start: the live cost of one try, or the craft's stated minimum (base included) if that is higher.
+    const liveDiv = est.total ? toDivines(est.total) : null;
+    const costDiv = liveDiv != null || x.minBankroll != null ? Math.max(liveDiv || 0, x.minBankroll || 0) : null;
     return `
-    <article class="craft-card tier-${x.tier} ${x.pick ? 'pick' : ''}" data-tier="${x.tier}" data-hay="${esc(hay)}">
-      <div class="row spread"><h4>${esc(x.name)}</h4><span class="row" style="gap:6px">${x.pick ? '<span class="tag gold">Top pick</span>' : ''}${routes.length > 1 ? `<span class="tag">${routes.length} ways</span>` : ''}<span class="tag">${esc(x.phase)}</span></span></div>
+    <article class="craft-card tier-${x.tier} ${x.pick ? 'pick' : ''}" data-tier="${x.tier}" data-hay="${esc(hay)}" data-cost="${costDiv ?? ''}">
+      <div class="row spread"><h4>${esc(x.name)}</h4><span class="row" style="gap:6px">${poe2 && costDiv != null ? '<span class="tag fits" style="display:none">Fits bankroll</span>' : ''}${x.pick ? '<span class="tag gold">Top pick</span>' : ''}${routes.length > 1 ? `<span class="tag">${routes.length} ways</span>` : ''}<span class="tag">${esc(x.phase)}</span></span></div>
       ${x.by?.length ? `<div class="craft-by">Seen from ${x.by.map((b) => `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.name)}</a>`).join(' · ')}</div>` : ''}
       <div class="craft-meta">
         <div><span>Base</span>${esc(x.base)}</div>
@@ -187,7 +220,8 @@ async function profit(body, token) {
         <p class="small"><a href="${esc(c.guideUrl)}" target="_blank" rel="noopener">Open the full write-up →</a> <span class="muted">· material prices are live from ${esc(state.league)}</span></p>
       </div>
     </section>
-    <h3 class="section-title">What 3.30 changes for crafters</h3>
+    ${poe2 ? `<div class="panel bankroll"><b>My bankroll</b><input id="bank" type="number" step="any" min="0" value="${esc(budget)}"> <span class="muted small">divines. Crafts that need more than this to start (bases included) are faded.</span><label class="muted small"><input type="checkbox" id="onlyFit"> Only show crafts I can afford</label></div>` : ''}
+    <h3 class="section-title">${esc(c.changesTitle || 'What 3.30 changes for crafters')}</h3>
     <div class="brief-grid">${c.changes.map((x) => `<article class="brief-card tone-${x.tone}"><h4>${esc(x.title)}</h4><p>${esc(x.body)}</p></article>`).join('')}</div>
     <div class="row spread tiers-bar"><h3 class="section-title" style="margin:0">Crafting tiers <span class="muted small">· ${c.crafts.length} crafts, ${allRoutes.length} routes</span></h3><input id="craftq" class="craft-search" type="search" placeholder="Search crafts, bases or creators" autocomplete="off"><div class="pills" id="tiersel"><button class="pill ${tierSel ? '' : 'active'}" data-n="0">All tiers</button>${c.tiers.map((t) => `<button class="pill ${tierSel === t.n ? 'active' : ''}" data-n="${t.n}">T${t.n} ${esc(t.name)}</button>`).join('')}</div></div>
     <div class="tier-ladder">${c.tiers.map((t) => `<button class="rung rung-${t.n}" data-n="${t.n}"><span class="rung-n">T${t.n}</span><b>${esc(t.name)}</b><span class="rung-b">${esc(t.bankroll)}</span><span class="muted small">${esc(t.when)}</span></button>`).join('')}</div>
@@ -206,7 +240,15 @@ async function profit(body, token) {
     let shown = 0;
     $$('#tiers .tier-block', body).forEach((el) => {
       let n = 0;
-      $$('.craft-card', el).forEach((cd) => { const ok = !q || cd.dataset.hay.includes(q); cd.style.display = ok ? '' : 'none'; n += ok; });
+      const onlyFit = poe2 && $('#onlyFit', body)?.checked;
+      $$('.craft-card', el).forEach((cd) => {
+        const cost = cd.dataset.cost === '' ? null : +cd.dataset.cost;
+        const fits = cost == null || cost <= budget;
+        if (poe2) { cd.classList.toggle('over-budget', !fits); const tg = $('.tag.fits', cd); if (tg) tg.style.display = fits ? '' : 'none'; }
+        const ok = (!q || cd.dataset.hay.includes(q)) && (!onlyFit || (cost != null && fits));
+        cd.style.display = ok ? '' : 'none';
+        n += ok;
+      });
       const on = (!tierSel || +el.dataset.n === tierSel) && n > 0;
       el.style.display = on ? '' : 'none';
       if (on) shown += n;
@@ -224,6 +266,10 @@ async function profit(body, token) {
   $('#tiersel', body).onclick = pickTier;
   $('.tier-ladder', body).onclick = pickTier;
   $('#craftq', body).oninput = filter;
+  if (poe2) {
+    $('#bank', body).oninput = (e) => { const v = parseFloat(e.target.value); budget = isFinite(v) ? v : 0; localStorage.setItem(`bankroll-${state.game}`, String(budget)); filter(); };
+    $('#onlyFit', body).onchange = filter;
+  }
   filter();
   body.addEventListener('click', (e) => {
     const t = e.target.closest('.route-tab');
@@ -241,6 +287,53 @@ async function profit(body, token) {
     const sec = secondaryUnit();
     showHistory({ ...r, ninjaUrl: a.href, priceHtml: `${price(sec === 'chaos' ? r.chaos : r.exalted, sec)} · ${price(r.div, 'divine')}` });
   });
+}
+
+// Every PoE 2 crafting option in one place, each with its live price.
+const mechOpt = { q: '' };
+async function mechanics(body, token) {
+  const c = await fetch('/data/crafts-poe2.json').then((r) => r.json());
+  if (!token()) return;
+  const keys = new Set(c.mechanics.flatMap((g) => g.items.flatMap((it) => it.keys)));
+  const live = await livePrices(keys, token);
+  if (!live) return;
+  const chip = (k) => {
+    const r = live[k];
+    if (!r) return '';
+    return `<a class="cur-link" href="${esc(ninjaUrl(r))}" target="_blank" rel="noopener" data-cur="${esc(k)}" title="${esc(r.name)}. Click for price history.">${r.icon ? `<img src="${esc(r.icon)}" alt="">` : ''}<span>${esc(r.name)}</span><b>${r.div >= 0.1 || r.exalted == null ? price(r.div, 'divine') : price(r.exalted, 'exalted')}</b></a>`;
+  };
+  const total = c.mechanics.reduce((n, g) => n + g.items.length, 0);
+  body.innerHTML = `
+    <div class="row spread" style="margin:6px 0 12px"><p class="muted small" style="margin:0">${total} crafting options in 1.0, grouped by what they work with. Prices are live from ${esc(state.league)}.</p>
+      <input id="mq" class="craft-search" type="search" placeholder="Search, e.g. suffix, fracture, essence" value="${esc(mechOpt.q)}" autocomplete="off"></div>
+    ${c.mechanics.map((g) => `<section class="mech-group" data-g>
+      <h3>${esc(g.group)}</h3>${g.blurb ? `<p class="muted small" style="margin:0 0 6px">${esc(g.blurb)}</p>` : ''}
+      <div class="table-wrap"><table class="mech-table"><thead><tr><th>Option</th><th>What it does</th><th>Rules</th><th>Live price</th></tr></thead><tbody>
+      ${g.items.map((it) => `<tr data-hay="${esc([it.name, it.does, it.rules, g.group].join(' ').toLowerCase())}"><td><b>${esc(it.name)}</b></td><td>${esc(it.does)}</td><td class="muted small">${esc(it.rules)}</td><td>${it.keys.map(chip).join('') || '<span class="muted small">Not traded</span>'}</td></tr>`).join('')}
+      </tbody></table></div></section>`).join('')}
+    <p class="muted small" id="mnone" hidden>Nothing matches that search.</p>
+    <section class="panel sources"><h3>Sources</h3><ul>${c.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul></section>`;
+  const filter = () => {
+    const q = mechOpt.q.trim().toLowerCase();
+    let shown = 0;
+    $$('[data-g]', body).forEach((g) => {
+      let n = 0;
+      $$('tr[data-hay]', g).forEach((tr) => { const ok = !q || tr.dataset.hay.includes(q); tr.style.display = ok ? '' : 'none'; n += ok; });
+      g.style.display = n ? '' : 'none';
+      shown += n;
+    });
+    $('#mnone', body).hidden = shown > 0;
+  };
+  $('#mq', body).oninput = (e) => { mechOpt.q = e.target.value; filter(); };
+  filter();
+  body.onclick = (e) => {
+    const a = e.target.closest('.cur-link');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    const r = live[a.dataset.cur];
+    if (!r) return;
+    e.preventDefault();
+    showHistory({ ...r, ninjaUrl: a.href, priceHtml: `${price(r.exalted, 'exalted')} · ${price(r.div, 'divine')}` });
+  };
 }
 
 async function gems(body, token) {
