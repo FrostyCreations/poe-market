@@ -445,3 +445,4 @@ svg.zoomed .at-labels text.minor { display: inline; }
 .mech-table td:first-child { min-width: 220px; }
 .mech-table .cur-link { margin: 0 4px 4px 0; }
 .nw-stats .stat b .price, .nw-stats .stat b .price * { color: inherit; font-size: inherit; }
+.st-steps { margin: 8px 0 0; padding-left: 18px; } .st-steps li { margin: 2px 0; }
