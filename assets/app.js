@@ -322,6 +322,7 @@ const views = {
   market: () => import('./market.js'),
   playbook: () => import('./playbook.js'),
   portfolio: () => import('./portfolio.js'),
+  networth: () => import('./networth.js'),
   crafting: () => import('./crafting.js'),
   builds: () => import('./builds.js'),
   atlas: () => import('./atlas.js'),

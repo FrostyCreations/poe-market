@@ -1,11 +1,12 @@
 # Exile Ledger
 
-A personal Path of Exile market tool, powered by poe.ninja. It has five tabs:
+A personal Path of Exile market tool, powered by poe.ninja. Its main tabs:
 
 - **Market:** live PoE 1 and PoE 2 prices for every category, with in-game icons, divine and chaos/exalted values, 7-day change and volume. Click any item to see its price history for the whole league.
 - **Launch Playbook:** what every item did after launch in past leagues, measured in divines. Pick a buy day and a sell day, and compare two leagues side by side.
 - **Portfolio:** your watchlist (shopping list), logged buys and sales with live profit in divines, progress towards a Mirror, and plan notes.
-- **Crafting:** gem levelling and Vaal profit calculator, plus beast, cluster jewel and base prices.
+- **Net Worth:** what you hold, priced live from poe.ninja for PoE 1 or PoE 2. Type or paste your currency, add gear at your own prices, and take snapshots to see your progress over time.
+- **Crafting:** PoE 1 profit crafts, gem levelling and Vaal profit calculator, plus beast, cluster jewel and base prices. For PoE 2: 1.0 profit crafts with live costs and a bankroll filter, plus every 1.0 crafting option (orbs, essences, omens, desecration, Forgemarks and Bloodvials) with live prices.
 - **Builds:** poe.ninja's live build meta and your own build shortlist, ranked against weights you choose.
 
 Friends can view everything. Only you can edit, using an admin password.
@@ -14,7 +15,7 @@ Friends can view everything. Only you can edit, using an admin password.
 
 - `index.html` and `assets/` are the website. Plain JavaScript, no build step.
 - `api/ninja.js` relays requests to poe.ninja (it does not allow direct browser calls) and caches them.
-- `api/data.js` reads and saves your watchlist, portfolio, builds and notes as JSON files in `data/user/` **in this GitHub repo**, so every edit is a commit and nothing needs a database.
+- `api/data.js` reads and saves your watchlist, portfolio, net worth, builds and notes as JSON files in `data/user/` **in this GitHub repo**, so every edit is a commit and nothing needs a database.
 - `data/playbook/` holds the day-by-day league history. The **Update launch playbook** GitHub Action rebuilds it every day for the leagues listed in `.github/workflows/playbook.yml`, and you can run it by hand for any league.
 
 ## Setup (one time, about 10 minutes)

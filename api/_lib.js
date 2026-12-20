@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 // Files the site is allowed to read and write. They live in data/user/ in the repo.
-export const USER_FILES = ['watchlist', 'portfolio', 'builds', 'notes'];
+export const USER_FILES = ['watchlist', 'portfolio', 'builds', 'notes', 'networth'];
 
 export const adminConfigured = () => Boolean((process.env.ADMIN_PASSWORD || '').trim());
 
