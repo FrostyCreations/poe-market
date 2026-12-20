@@ -446,3 +446,19 @@ svg.zoomed .at-labels text.minor { display: inline; }
 .mech-table .cur-link { margin: 0 4px 4px 0; }
 .nw-stats .stat b .price, .nw-stats .stat b .price * { color: inherit; font-size: inherit; }
 .st-steps { margin: 8px 0 0; padding-left: 18px; } .st-steps li { margin: 2px 0; }
+
+/* Meta farms */
+.farm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 14px; margin-bottom: 14px; }
+@media (max-width: 700px) { .farm-grid { grid-template-columns: 1fr; } }
+.farm-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; scroll-margin-top: 140px; }
+.farm-card h3 { font-size: 17px; }
+.farm-card h4 { margin: 10px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-family: inherit; }
+.farm-claim { margin: 0 0 8px; }
+.farm-calc { background: var(--panel2); border: 1px solid #2a2419; border-radius: 8px; padding: 10px; }
+.farm-mph { width: 80px; }
+.farm-est { width: 80px; text-align: right; }
+.farm-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 10px; }
+.farm-results div { display: flex; flex-direction: column; }
+.farm-results > div > span { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.farm-results b { font-size: 16px; color: var(--gold2); }
+.farm-results b.pos { color: var(--pos); } .farm-results b.neg { color: var(--neg); }
