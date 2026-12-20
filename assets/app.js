@@ -324,6 +324,7 @@ const views = {
   portfolio: () => import('./portfolio.js'),
   networth: () => import('./networth.js'),
   crafting: () => import('./crafting.js'),
+  farming: () => import('./farming.js'),
   builds: () => import('./builds.js'),
   atlas: () => import('./atlas.js'),
   filters: () => import('./filters.js'),

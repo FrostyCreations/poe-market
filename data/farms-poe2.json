@@ -1,0 +1,547 @@
+{
+ "title": "Meta farms (PoE 2)",
+ "updated": "2026-12-20",
+ "intro": "Costs and loot are priced live from poe.ninja. Items poe.ninja doesn't price (waystones, tablets, jewels) use an estimate you can change. Profit per hour depends on your build, so set your own maps per hour.",
+ "farms": [
+  {
+   "id": "abyss-city",
+   "name": "Abyss city farm with Ulaman",
+   "mechanic": "Abyss",
+   "tier": "S",
+   "budget": "High",
+   "difficulty": "Hard",
+   "creators": [
+    {
+     "name": "Redviles (video)",
+     "url": "https://www.youtube.com/watch?v=WFi_nNA63wE"
+    }
+   ],
+   "source": {
+    "name": "Farm of Exile: Abyss City Farm with Ulaman",
+    "url": "https://farmofexile.com/poe2/article/abyss-city-farm-with-ulaman"
+   },
+   "claim": "About 20 div/h after costs (Farm of Exile). The video claims 20 to 30+.",
+   "summary": "City maps with the unique Unforeseen Consequences tablet (about 20 Abysses per map) and three tablets stacking Rogue Exiles. Farms Heart of the Well jewels, raw Divines and the odd Omen of Light.",
+   "setup": [
+    "Atlas master Hilda, with Ancient Inscriptions and Breeding Season",
+    "Play cities: Vaal first, then Faridun, then Ezomyte. Take every Rogue Exile node, Ulaman, increased omen chance and Abyss effectiveness",
+    "Tablets: Unforeseen Consequences plus three different tablet types, each with +1 Rogue Exile (a non-Abyss tablet with that mod is cheaper)",
+    "Waystone: bought Tier 15 with 8 mods and 30%+ monster rarity"
+   ],
+   "budgets": [
+    "Low: three Abyss tablets with increased Abyssal Depths and Doryani, any biome",
+    "Mid: three Abyss tablets with rare monster and rarity mods and Jado, only in Cleansed areas (cleansed rares drop Fracturing Orbs)"
+   ],
+   "mapsPerHour": 5.5,
+   "mphNote": "Worked out from Farm of Exile's 21 div/h and 3.7 div profit per map.",
+   "costs": [
+    {
+     "label": "Waystone and tablets (Farm of Exile's cost per map)",
+     "est": 1.3,
+     "qty": 1,
+     "note": "Their header figure. Change it to what you pay."
+    }
+   ],
+   "loot": [
+    {
+     "key": "Currency|divine",
+     "qty": 2
+    },
+    {
+     "label": "Heart of the Well jewel",
+     "est": 2.1,
+     "qty": 0.5,
+     "note": "Not on poe.ninja. Price check on trade, it moves a lot."
+    },
+    {
+     "key": "Ritual|omen-of-light",
+     "qty": 0.083
+    },
+    {
+     "key": "Ritual|omen-of-abyssal-echoes",
+     "qty": 0.017
+    },
+    {
+     "label": "Other loot (about 14% of value)",
+     "est": 0.65,
+     "qty": 1
+    }
+   ],
+   "lootNote": "From the creator's 30-map test: about one Heart every two maps, two Divines per map, and an omen every ten maps.",
+   "risks": [
+    "Heart of the Well prices fell during testing, and the farm partly depends on them holding."
+   ],
+   "reported": null,
+   "sells": [],
+   "unit": "map"
+  },
+  {
+   "id": "amanamu",
+   "name": "Amanamu Abyss for omens and invitations",
+   "mechanic": "Abyss",
+   "tier": "S",
+   "budget": "Low",
+   "difficulty": "Medium",
+   "creators": [
+    {
+     "name": "MisoxShiru (video)",
+     "url": "https://www.youtube.com/watch?v=3OgR3Zv0zYw&t=664s"
+    }
+   ],
+   "source": {
+    "name": "Farm of Exile: Amanamu Abyss Farming",
+    "url": "https://farmofexile.com/poe2/article/amanamu-abyss-farming-for-omens-and-invitations"
+   },
+   "claim": "About 17.4 div/h, 1.7 div profit per map at about 10 maps per hour (Farm of Exile).",
+   "summary": "Regular waystone maps with three Abyss tablets. Value comes from Kulemak's Invitations, Omens of Light and Abyssal Echoes, and the odd Heart of the Well.",
+   "setup": [
+    "Three Abyss tablets per map. Tablet mods don't affect the Depths",
+    "The creator used rare monster chance and omen modifiers",
+    "Go below the surface in the Abyss when you can"
+   ],
+   "mapsPerHour": 10,
+   "costs": [
+    {
+     "label": "Abyss tablet (0.3 per map, about 4 chaos each)",
+     "est": 0.17,
+     "qty": 0.3
+    }
+   ],
+   "reported": {
+    "profitPerMap": 1.7,
+    "note": "Loot value split: Kulemak's Invitation 38%, Omen of Light 30%, Omen of Abyssal Echoes 26%, Heart of the Well 6%. From a 20-map test, which the creator calls a lowball."
+   },
+   "sells": [
+    "Fragments|kulemaks-invitation",
+    "Ritual|omen-of-light",
+    "Ritual|omen-of-abyssal-echoes"
+   ],
+   "risks": [
+    "Small sample, so expect dry streaks."
+   ],
+   "loot": [],
+   "budgets": [],
+   "unit": "map"
+  },
+  {
+   "id": "kulemak",
+   "name": "Vessel of Kulemak (Empowered) boss",
+   "mechanic": "Boss",
+   "tier": "A",
+   "budget": "Medium",
+   "difficulty": "Hard",
+   "creators": [],
+   "source": {
+    "name": "Farm of Exile: Vessel of Kulemak",
+    "url": "https://farmofexile.com/poe2/article/vessel-of-kulemak-empowered"
+   },
+   "claim": "About 10.6 div/h and 17 chaos profit per kill at Farm of Exile's prices.",
+   "summary": "Run Kulemak with an invitation. Almost all the value is the guaranteed Ancient bone.",
+   "setup": [
+    "The Black Cathedral, level 80 to 82",
+    "Beat the boss, steal a Lich's power three times, then return the finger on the fourth kill for the full-power fight",
+    "Balanced resistances: it deals cold, lightning, fire and physical damage",
+    "Find the safe circle during Engulfing Darkness and avoid the desecrated ground in phase 4"
+   ],
+   "mapsPerHour": 6,
+   "mphNote": "Our guess, not from the source. Set it to your own kills per hour.",
+   "unit": "kill",
+   "costs": [
+    {
+     "key": "Fragments|kulemaks-invitation",
+     "qty": 1
+    }
+   ],
+   "loot": [
+    {
+     "key": "Abyss|ancient-jawbone",
+     "qty": 0.36
+    },
+    {
+     "key": "Abyss|ancient-rib",
+     "qty": 0.35
+    },
+    {
+     "key": "Abyss|ancient-collarbone",
+     "qty": 0.29
+    },
+    {
+     "key": "Currency|divine",
+     "qty": 0.16
+    },
+    {
+     "label": "Undying Hate",
+     "est": 1.2,
+     "qty": 0.03
+    },
+    {
+     "label": "Tecrod's Revenge",
+     "est": 0.2,
+     "qty": 0.07
+    },
+    {
+     "label": "Darkness Enthroned and The Unborn Lich",
+     "est": 0.04,
+     "qty": 0.97
+    }
+   ],
+   "lootNote": "Drop chances from a 100-run sample. The guaranteed Grip of Kulemak ring is left out because its value depends on its mods.",
+   "risks": [
+    "About 90% of the value is the Ancient bones. Farm of Exile says it stops paying if Ancient Jawbone loses about 41% of its price."
+   ],
+   "reported": null,
+   "sells": [],
+   "budgets": []
+  },
+  {
+   "id": "grand-expedition",
+   "name": "Grand Expedition chest runs",
+   "mechanic": "Expedition",
+   "tier": "S",
+   "budget": "Low",
+   "difficulty": "Easy",
+   "creators": [
+    {
+     "name": "Fubgun: Expedition juicing guide",
+     "url": "https://www.youtube.com/watch?v=dhq32DLp5wM"
+    },
+    {
+     "name": "Moxsy: first 50 divines",
+     "url": "https://www.youtube.com/watch?v=rhr1NCbrztQ"
+    }
+   ],
+   "source": {
+    "name": "ConquestCapped: farming tier list (1.0)",
+    "url": "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/"
+   },
+   "claim": "Fubgun estimated over 20 div/h from 3 to 4 hours of the simplest version on day two. XBoosty puts the chests-only version at 5 to 7 div/h.",
+   "summary": "The league-start pick. Raw currency from chests, no tablets and no finished Atlas tree needed.",
+   "setup": [
+    "Tier 15 Waystones with an Orb of Alchemy (or Exalted Orbs for more rarity)",
+    "No tablets or monster juice. Rarity raises chest drops",
+    "Open every yellow currency chest. Fight only the one or two Remnants per map worth about a Divine or more, and don't chain cheap ones",
+    "Atlas: generic item rarity and biome nodes. Skip wisp, Strongbox, Essence and Rogue Exile nodes. Master: Doryani for the extra revive"
+   ],
+   "budgets": [
+    "High: Fubgun's juiced version uses 30 tablets (never more than 10 div each) and 8-mod Waystones. Expedition tablets don't work in Grand Expeditions"
+   ],
+   "mapsPerHour": 8,
+   "mphNote": "Our guess. Set your own.",
+   "costs": [
+    {
+     "key": "Currency|alch",
+     "qty": 1
+    },
+    {
+     "key": "Expedition|expedition-logbook",
+     "qty": 1,
+     "note": "One per region"
+    },
+    {
+     "label": "Tier 15 Waystone",
+     "est": 0,
+     "qty": 1,
+     "note": "Free from your own drops. Put a price in if you buy them."
+    }
+   ],
+   "sells": [
+    "Expedition|perfect-flux",
+    "Expedition|expedition-logbook"
+   ],
+   "risks": [
+    "Remnant chains on cheap rewards burn time. Skip them."
+   ],
+   "loot": [],
+   "reported": null,
+   "unit": "map"
+  },
+  {
+   "id": "essence",
+   "name": "Essence farming while progressing the Atlas",
+   "mechanic": "Essence",
+   "tier": "B",
+   "budget": "Low",
+   "difficulty": "Easy",
+   "creators": [
+    {
+     "name": "ImSidVicious (video)",
+     "url": "https://www.youtube.com/watch?v=O1inLx7uwVw"
+    }
+   ],
+   "source": {
+    "name": "Farm of Exile: Essence farming",
+    "url": "https://farmofexile.com/poe2/article/essence-farming-while-progressing-the-atlas"
+   },
+   "claim": "About 9.9 div/h at about 20 maps per hour (Farm of Exile's 3-minute estimate).",
+   "summary": "Corrupt essences with Vaal Orbs while you climb from Tier 1 to Tier 15. Most of the value is Divines and Perfect Essences of Battle.",
+   "setup": [
+    "Take essence nodes as you progress. The key one is Overlord's Domain (extra essence when the map has a powerful boss)",
+    "Look for tablets with \"map contains an additional essence\", ideally plus one Overseer tablet",
+    "Transmute, augment and regal each waystone to three mods",
+    "Budget 50 to 100 Exalted Orbs for Vaal Orbs up front"
+   ],
+   "mapsPerHour": 20,
+   "costs": [
+    {
+     "key": "Currency|vaal",
+     "qty": 2
+    }
+   ],
+   "reported": {
+    "profitPerMap": 0.54,
+    "note": "Farm of Exile reports 13 chaos profit per map. Loot value: Divine Orbs 59%, Perfect Essence of Battle 26%, other Perfect Essences 11%."
+   },
+   "sells": [
+    "Currency|divine",
+    "Essences|perfect-essence-of-battle"
+   ],
+   "risks": [],
+   "loot": [],
+   "budgets": [],
+   "unit": "map"
+  },
+  {
+   "id": "breach",
+   "name": "Breach Hiveblood maps",
+   "mechanic": "Breach",
+   "tier": "B",
+   "budget": "Low",
+   "difficulty": "Medium",
+   "creators": [
+    {
+     "name": "Spud the King: Breach guide",
+     "url": "https://youtubesummary.com/summary/km8QYGliUQA"
+    },
+    {
+     "name": "SaVeQ: 300 divs in a day with Breach",
+     "url": "https://www.youtube.com/watch?v=vey9jK_x7FQ"
+    }
+   ],
+   "source": {
+    "name": "guides-factory: Breach farming (0.5 data)",
+    "url": "https://guides-factory.com/guides/poe2-breach-farming-guide"
+   },
+   "claim": "A 50-map log (patch 0.5) made about 2.6 div per map, roughly 26 div/h. Not confirmed for 1.0.",
+   "summary": "Run Tier 15 maps with Breach tablets, then spend Hiveblood on the Genesis Tree for catalysts, Breachstones, rings, belts and amulets.",
+   "setup": [
+    "Tier 15 or 16 Waystones with pack size and monster rarity",
+    "Breach tablets, ideally with increased Hiveblood",
+    "Atlas master Doryani. In 1.0 you can't run four tablets in cities any more",
+    "Cash out Hiveblood on the Genesis Tree: amulets and rings have the big upside, catalysts are steady"
+   ],
+   "mapsPerHour": 10,
+   "costs": [
+    {
+     "label": "Tablets and Waystone (0.5 log: 16.4 div over 50 maps)",
+     "est": 0.33,
+     "qty": 1
+    }
+   ],
+   "reported": {
+    "profitPerMap": 2.6,
+    "label": "Reported, patch 0.5 data",
+    "note": "From a 0.5 log of 50 maps: 105 div of ground loot, 31 div from currency Wombgifts and one 40 div ring."
+   },
+   "sells": [
+    "Fragments|breachlord-sac",
+    "Breach|breachstone",
+    "Breach|reaver-catalyst"
+   ],
+   "risks": [
+    "Numbers are from patch 0.5. The 1.0 market reset prices, so treat them as a rough guide."
+   ],
+   "loot": [],
+   "budgets": [],
+   "unit": "map"
+  },
+  {
+   "id": "castaway",
+   "name": "Sell Castaway spots",
+   "mechanic": "Party",
+   "tier": "A",
+   "budget": "Low",
+   "difficulty": "Easy",
+   "creators": [],
+   "source": {
+    "name": "XBoosty: farming Divines in 1.0",
+    "url": "https://xboosty.com/blog/path-of-exile-2/how-to-farm-divine-orbs-in-poe-2-1-0-best-league-start-strategies-128"
+   },
+   "claim": "10 to 15 div per Castaway map: five buyers at 2 to 3 div each. No hourly figure.",
+   "summary": "Find Castaway maps and sell the spots to other players.",
+   "setup": [
+    "Orb of Alchemy on any Waystone, about one minute per map. Follow lakes and ocean areas on the Atlas",
+    "Read the rumour \"All that glitters...\" to spot a Castaway",
+    "Post in /trade 820 with the gold percentage. Ask about 2 div near 500% gold and 3 near 1000%",
+    "Invite up to five buyers and get paid before you place the bomb"
+   ],
+   "mapsPerHour": null,
+   "costs": [
+    {
+     "key": "Currency|alch",
+     "qty": 1
+    }
+   ],
+   "reported": null,
+   "sells": [],
+   "risks": [
+    "Source sells currency and cites no outside data."
+   ],
+   "loot": [],
+   "budgets": [],
+   "unit": "map"
+  },
+  {
+   "id": "castles",
+   "name": "Conquerors castles (league mechanic)",
+   "mechanic": "League",
+   "tier": "A",
+   "budget": "Low",
+   "difficulty": "Medium",
+   "creators": [
+    {
+     "name": "The Divine Ledger: 6 divines from one castle",
+     "url": "https://www.youtube.com/watch?v=H8hPlTjj3tc"
+    }
+   ],
+   "source": {
+    "name": "XBoosty: farming Divines in 1.0",
+    "url": "https://xboosty.com/blog/path-of-exile-2/how-to-farm-divine-orbs-in-poe-2-1-0-best-league-start-strategies-128"
+   },
+   "claim": "About 7 div/h on Tier 2 Waystones, up to 25 on Tier 15.",
+   "summary": "After the endgame story, run three Conquerors battles then three castles. Treasuries drop the reforging materials.",
+   "setup": [
+    "Run three battles, then three castles",
+    "Patch 1.0.0c halved troop costs. Leave commanders home early on, since they use troops you need",
+    "Take Sovereign Iron, Undying Hide or Eternal Gold from war spoils and sell them"
+   ],
+   "mapsPerHour": null,
+   "costs": [],
+   "reported": null,
+   "sells": [
+    "Forgemarks|sovereign-iron",
+    "Forgemarks|undying-hide",
+    "Forgemarks|eternal-gold"
+   ],
+   "risks": [
+    "Costs are gold and supplies, not currency."
+   ],
+   "loot": [],
+   "budgets": [],
+   "unit": "map"
+  },
+  {
+   "id": "bossrush",
+   "name": "Pinnacle and map boss rush",
+   "mechanic": "Boss",
+   "tier": "A",
+   "budget": "Medium",
+   "difficulty": "Hard",
+   "creators": [
+    {
+     "name": "Yangmal: Heart of the Well boss rushing, 40 div+/h",
+     "url": "https://www.youtube.com/watch?v=xPL_jYHoOno"
+    },
+    {
+     "name": "Zilax: low budget boss rush, 20+ div/h",
+     "url": "https://www.youtube.com/watch?v=y2b46n4ZK1M"
+    }
+   ],
+   "source": {
+    "name": "ConquestCapped: farming tier list (1.0)",
+    "url": "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/"
+   },
+   "claim": "Video titles claim 20 to 40+ div/h. No tracked numbers.",
+   "summary": "Rush boss maps for Crisis fragments, boss uniques and Lineage Supports.",
+   "setup": [
+    "Waystones with high drop chance",
+    "Castles and commanders speed up reaching boss maps",
+    "Several boss maps end on one death, so you need strong single target"
+   ],
+   "mapsPerHour": null,
+   "costs": [],
+   "reported": null,
+   "sells": [
+    "Fragments|weathered-crisis-fragment",
+    "Fragments|ancient-crisis-fragment",
+    "Fragments|faded-crisis-fragment",
+    "Fragments|origin-spark"
+   ],
+   "risks": [
+    "Farm of Exile models the Arbiter of Ash and Raven Trickster as losing money at current prices."
+   ],
+   "loot": [],
+   "budgets": [],
+   "unit": "map"
+  },
+  {
+   "id": "ritual",
+   "name": "Ritual and Rite of the Nameless",
+   "mechanic": "Ritual",
+   "tier": "A",
+   "budget": "Medium",
+   "difficulty": "Hard",
+   "creators": [
+    {
+     "name": "Warlug: Ritual beginner guide",
+     "url": "https://www.youtube.com/watch?v=DQFTTmivoJA"
+    },
+    {
+     "name": "Warlug: Ritual advanced guide",
+     "url": "https://www.youtube.com/watch?v=nQlQF7X13AI"
+    }
+   ],
+   "source": {
+    "name": "ConquestCapped: farming tier list (1.0)",
+    "url": "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/"
+   },
+   "claim": "No tracked numbers. Crafting omens may rise in value.",
+   "summary": "Ritual Favours and Rite of the Nameless chains for crafting omens, with a chance at chase uniques.",
+   "setup": [
+    "Ritual tablets and a Head of the King",
+    "Needs a build that kills many bosses in a row",
+    "Four Chaotic omens were removed in 1.0"
+   ],
+   "mapsPerHour": null,
+   "costs": [
+    {
+     "key": "Fragments|head-of-the-king",
+     "qty": 1,
+     "note": "Per Rite"
+    }
+   ],
+   "reported": null,
+   "sells": [
+    "Ritual|omen-of-chance",
+    "Ritual|omen-of-whittling",
+    "Ritual|omen-of-dextral-annulment",
+    "Ritual|omen-of-sinistral-erasure"
+   ],
+   "risks": [],
+   "loot": [],
+   "budgets": [],
+   "unit": "map"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Farm of Exile (PoE 2 strategies)",
+   "url": "https://farmofexile.com/poe2"
+  },
+  {
+   "title": "ConquestCapped: farming tier list (1.0)",
+   "url": "https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/"
+  },
+  {
+   "title": "guides-factory: Breach farming",
+   "url": "https://guides-factory.com/guides/poe2-breach-farming-guide"
+  },
+  {
+   "title": "XBoosty: farming Divines in 1.0",
+   "url": "https://xboosty.com/blog/path-of-exile-2/how-to-farm-divine-orbs-in-poe-2-1-0-best-league-start-strategies-128"
+  },
+  {
+   "title": "poebuilds.cc: 1.0 farming videos",
+   "url": "https://www.poebuilds.cc/poe2/farming"
+  }
+ ]
+}

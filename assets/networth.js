@@ -12,6 +12,7 @@ let allFor = '';
 let book = {}; // the whole networth.json
 let entry = null; // book[key()]
 let dirty = false;
+const openDetails = new Set(); // keeps the paste and import panels open between redraws
 
 const blank = () => ({ items: [], manual: [], snapshots: [] });
 
@@ -175,10 +176,25 @@ function draw(view) {
         </div>
         <datalist id="nwNames">${names.map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
         <div class="small" id="nwAddMsg" style="margin-top:6px"></div>
-        <details style="margin-top:10px"><summary>Paste a list</summary>
+        <details style="margin-top:10px" id="nwPasteBox"><summary>Paste a list</summary>
           <p class="muted small">One item per line, like <code>15 Divine Orb</code> or <code>Exalted Orb x320</code>. Amounts add to what's already listed.</p>
           <textarea id="nwPaste" rows="6" style="width:100%" placeholder="15 Divine Orb&#10;320 Exalted Orb&#10;Omen of Whittling x2"></textarea>
-          <div class="row" style="margin-top:6px"><button id="nwParse">Add these</button><span class="small" id="nwPasteMsg"></span></div>
+          <div class="row" style="margin-top:6px"><button id="nwParse">Add these</button><label class="muted small"><input type="checkbox" id="nwReplace"> Replace amounts instead of adding</label><span class="small" id="nwPasteMsg"></span></div>
+        </details>
+        <details style="margin-top:10px" id="nwStash"><summary>Import a stash tab (experimental)</summary>
+          <p class="muted small">Reads one stash tab from pathofexile.com in your own browser, so your login never leaves it. One click reads one tab. GGG doesn't officially support this, and it may not work for PoE 2 at all.</p>
+          <div class="row">
+            <input id="stAcc" placeholder="Account name, e.g. Name#1234" value="${esc(storeGet('stash-account') || '')}" style="flex:1">
+            <label class="muted small">Tab number <input id="stTab" type="number" min="0" step="1" value="${esc(storeGet('stash-tab') || '0')}" style="width:70px"></label>
+            <button id="stCopy">Copy import code</button>
+          </div>
+          <ol class="muted small st-steps">
+            <li>Open <a href="https://www.pathofexile.com" target="_blank" rel="noopener">pathofexile.com</a> in this browser and make sure you're logged in.</li>
+            <li>Press F12, open the Console tab, paste the code and press Enter. Chrome may ask you to type <code>allow pasting</code> first.</li>
+            <li>It lists your tabs with their numbers and copies the items from the tab you picked.</li>
+            <li>Come back here, tick "Replace amounts", and paste into the box above.</li>
+          </ol>
+          <div class="small" id="stMsg"></div>
         </details>
       </section>
       <section class="panel">
@@ -225,6 +241,10 @@ function draw(view) {
         }).join('')}</tbody></table></div>` : ''}
     </section>`;
 
+  for (const d of $$('details[id]', view)) {
+    d.open = openDetails.has(d.id);
+    d.ontoggle = () => (d.open ? openDetails.add(d.id) : openDetails.delete(d.id));
+  }
   const redraw = () => draw(view);
   const msg = (el, text, ok) => { el.innerHTML = `<span class="${ok ? 'pos' : 'neg'}">${esc(text)}</span>`; };
 
@@ -242,18 +262,38 @@ function draw(view) {
     const parsed = parseList($('#nwPaste', view).value);
     const missed = [];
     let added = 0;
+    const replace = $('#nwReplace', view).checked;
+    const seen = new Set();
     for (const p of parsed) {
       const r = p.name ? findItem(p.name) : null;
       if (!r || !p.qty) { missed.push(p.line); continue; }
+      const k = `${r.type}|${r.id}`;
+      // In replace mode the first line for an item resets its amount; later lines for the same item add to it.
+      if (replace && !seen.has(k)) { const have = entry.items.find((x) => x.key === k); if (have) have.qty = 0; }
+      seen.add(k);
       addItem(r, p.qty);
       added++;
     }
     redraw();
     if (added) toast(`Added ${added} line${added === 1 ? '' : 's'}`);
     if (missed.length) {
-      const d = $('details', view); d.open = true;
+      $('#nwPasteBox', view).open = true;
       $('#nwPaste', view).value = missed.join('\n');
       msg($('#nwPasteMsg', view), `Couldn't match ${missed.length} line${missed.length === 1 ? '' : 's'} (left in the box).`, false);
+    }
+  };
+  $('#stCopy', view).onclick = async () => {
+    const acc = $('#stAcc', view).value.trim();
+    const tab = Math.max(0, parseInt($('#stTab', view).value, 10) || 0);
+    if (!acc) return msg($('#stMsg', view), 'Enter your account name first.', false);
+    storeSet('stash-account', acc);
+    storeSet('stash-tab', String(tab));
+    const code = stashSnippet({ account: acc, league: state.league, realm: state.game === 'poe2' ? 'poe2' : 'pc', tab });
+    try {
+      await navigator.clipboard.writeText(code);
+      msg($('#stMsg', view), 'Copied. Now paste it into the console on pathofexile.com.', true);
+    } catch {
+      $('#stMsg', view).innerHTML = `<textarea rows="4" style="width:100%" readonly>${esc(code)}</textarea><span class="muted">Copy this code by hand.</span>`;
     }
   };
   $('#mAdd', view).onclick = () => {
@@ -296,6 +336,37 @@ function draw(view) {
     entry.snapshots.push({ t: new Date().toISOString(), div: +now.total.toFixed(4), items: +now.items.toFixed(4), manual: +now.manual.toFixed(4) });
     save(`Net worth snapshot: ${fmt(now.total)} div (${state.league})`).then(redraw).catch(() => entry.snapshots.pop());
   };
+}
+
+function storeGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
+function storeSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+
+// Account names on poe.ninja look like Name-1234; the website wants Name#1234.
+export const accountName = (a) => a.trim().replace(/-(\d{4})$/, '#$1');
+
+// Console code for pathofexile.com. It makes one request for one tab, using the login the browser
+// already has, then copies "amount name" lines for every stackable item. Nothing is sent anywhere else.
+export function stashSnippet({ account, league, realm, tab }) {
+  const params = JSON.stringify({ accountName: accountName(account), realm, league, tabs: 1, tabIndex: tab });
+  return `(async () => {
+  const u = new URL('/character-window/get-stash-items', location.origin);
+  for (const [k, v] of Object.entries(${params})) u.searchParams.set(k, v);
+  const r = await fetch(u, { credentials: 'include' });
+  const t = await r.text();
+  let j;
+  try { j = JSON.parse(t); } catch { console.error('Exile Ledger: GGG did not return stash data (HTTP ' + r.status + '). Are you logged in on this site?'); return; }
+  if (j.error) { console.error('Exile Ledger: GGG said:', j.error.message || j.error); return; }
+  console.table((j.tabs || []).map((x) => ({ number: x.i, name: x.n, type: x.type })));
+  const m = {};
+  for (const it of j.items || []) {
+    if (!it.stackSize) continue;
+    const n = it.typeLine || it.baseType;
+    if (n) m[n] = (m[n] || 0) + it.stackSize;
+  }
+  const out = Object.entries(m).map(([n, q]) => q + ' ' + n).join('\\n');
+  copy(out);
+  console.log('Exile Ledger: copied ' + Object.keys(m).length + ' items from tab ' + ${tab} + '. Paste them into Net Worth.\\n' + out);
+})();`;
 }
 
 // A second click within 3 seconds confirms, so there's no browser dialog.
