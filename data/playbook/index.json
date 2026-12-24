@@ -3,19 +3,19 @@
     "slug": "poe2-conquerorsofwraeclast",
     "game": "poe2",
     "league": "Conquerors of Wraeclast",
-    "start": "2026-12-11",
+    "start": "2026-12-12",
     "days": 13,
-    "items": 435,
-    "generated": "2026-12-23T13:48:18.093Z"
+    "items": 441,
+    "generated": "2026-12-24T13:54:03.320Z"
   },
   {
     "slug": "poe1-covens",
     "game": "poe1",
     "league": "Covens",
-    "start": "2026-11-13",
+    "start": "2026-11-14",
     "days": 41,
-    "items": 387,
-    "generated": "2026-12-23T13:42:49.051Z"
+    "items": 382,
+    "generated": "2026-12-24T13:48:28.658Z"
   },
   {
     "slug": "poe2-forbiddenrites",
